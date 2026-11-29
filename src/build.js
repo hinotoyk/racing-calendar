@@ -13,6 +13,7 @@ import { sireSireOf } from "./lib/siresire-lookup.mjs";
 import { answerOf } from "./lib/horse-lookup.js";
 import { abnormalMeta, ABNORMAL_FINISH_RE } from "./lib/abnormal-finish.js";
 import { countryGroupOf, LEVELS, TRACK_CENTRAL, TRACK_LOCAL, klassToLevel, scopeOfVenue } from "./race-config.js";
+import { shutubaUrlOf, resultUrlOf } from "./lib/nk-race-id.mjs";
 
 // CLI 覆盖（fixture/测试用）：node src/build.js --data-dir <dir> --out-dir <dir>
 const optVal = (k) => {
@@ -190,9 +191,12 @@ function rowOf(doc, race, r) {
     dam: r.dam?.name ?? null,
     bms: nameWithCountry(r.bms),
     raceKey: race.raceKey,
+    // netkeiba 比赛页跳转用：卡片采集期锚定（docs/DESIGN.md §11.1），老卡片由结果包补
+    nkRaceId: race.nkRaceId ?? null,
     // 比赛页链接：RP = Sporting Life racecard（raceKey 即 race id，假 slug 可用）；
     // TJK = 当日城市节目页 + 场次锚点（#raceId）；
-    // JBIS = 比赛详情页（raceKey 即 URL 路径 20261101/108/01，比日历页直达）；
+    // JBIS = 比赛详情页（raceKey 即 URL 路径 20261101/108/01，比日历页直达）——
+    //   **仅在日本场次还没有 netkeiba race_id 时作兜底**：有 id 的会在下面「结果合并后」统一改成 netkeiba 页；
     // RA = Form/Acceptances 页 <a name="RaceN"> 锚点；NZ = Meeting-Overview <li id="raceN"> 锚点
     raceUrl:
       sourceOf(doc) === "racingpost" && /^\d+$/.test(String(race.raceKey))
@@ -476,13 +480,20 @@ for (const date of listDates()) {
       if (!r.raceKey || r.num == null) continue;
       const hit = results.byKey.get(`${r.raceKey}|${r.num}`);
       if (hit) Object.assign(r, hit);
-    }
-    fs.writeFileSync(
+    }    fs.writeFileSync(
       path.join(DERIVED, `results-${date}.json`),
       JSON.stringify({ schema: "jbis.race.result.bundle/v1", date, total: results.byKey.size, races: results.races })
     );
     index.resultDates.push(date);
     console.log(`[results] ${date} 着顺 ${results.byKey.size} 行 / ${results.races.length} 场 → derived/results-${date}.json`);
+  }
+
+  // 比赛名点击落地到 netkeiba：有 race_id 的日本场次一律改指 netkeiba
+  //   已出结果 → 结果页（着顺 / 时计 / 返还）；未开赛 → 出馬表页（枠順 / 赔率 / 取消）
+  // 海外源（RP/TJK/RA…）不动；没有 race_id 的老场次保留上一段算出的 JBIS 兜底。
+  for (const r of rows) {
+    if (!r.nkRaceId) continue;
+    r.raceUrl = r.finish != null ? resultUrlOf(r.nkRaceId) : shutubaUrlOf(r.nkRaceId);
   }
 
   for (const r of rows) klassMap.set(r.level, (klassMap.get(r.level) ?? 0) + 1);

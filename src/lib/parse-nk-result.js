@@ -85,13 +85,17 @@ function parseAllResultTable(html) {
     const cell = (f) => strip(tds[idx(f)]?.h ?? "");
     const finish = finishOf(tds[idx("finish")]?.h ?? "");
     if (finish == null) continue;
+    // 表尾「レコード / ラップ」行会凑够列数、且首列像是名次（如 "1"），但它没有馬番：
+    // 2026-11-22 東京12R 就因此多出 1 行 → 名次缺号 → 整场被判 partial 丢库
+    const num = toNum(cell("num"));
+    if (num == null) continue;
     const horseTd = tds[idx("name")]?.h ?? "";
     const detail = cell("sexage");
     const trainerTd = tds[idx("trainer")]?.h ?? "";
     runners.push({
       finish,
       frame: toNum(cell("frame")),
-      num: toNum(cell("num")),
+      num,
       name: orNull(first(horseTd, /title="([^"]*)"/) ?? strip(horseTd)),
       nkId: first(horseTd, /umalink_(\d+)/) ?? first(horseTd, /\/horse\/(\d+)/),
       sex: orNull(first(detail, /([牝牡騸セセン])/)),

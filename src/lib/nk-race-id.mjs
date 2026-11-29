@@ -58,6 +58,11 @@ export function parseRaceId(id) {
 
 export const raceListUrl = (date) => `https://db.netkeiba.com/race/list/${date.replace(/-/g, "")}/`;
 
+// 中央日级列表（AJAX 片段，本机可达、当天即给全 12R；db.* 版常被 WAF 403）：
+// 只列中央，不含地方；返回 200 + 空表表示「该日还没开售/无中央赛事」
+export const raceListSubUrl = (date) =>
+  `https://race.netkeiba.com/top/race_list_sub.html?kaisai_date=${date.replace(/-/g, "")}`;
+
 // 枚举口：/race/list/{yyyymmdd}/ 一次给当天全部 race_id（含中央）
 export function parseRaceList(html) {
   const ids = new Set();

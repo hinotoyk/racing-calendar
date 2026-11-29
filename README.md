@@ -66,11 +66,14 @@ node src/collect-results.js --dates 2026-11-08 --tracks 210 --limit 3 --dry
 node src/collect-results.js --days 2 --no-shutuba     # 跳过出馬表关联，只抓结果页
 ```
 
-- **关联两级**：场次级用 `db.netkeiba.com/race/list/{yyyymmdd}/` 枚举口（1 请求/天）按「场码 + R」对齐，地方可 0 请求直接构造 `race_id`；马级用赛前出馬表（NAR `nar.*/shutuba.html`、JRA `race.*/shutuba.html`）按归一马名取 `nkId`，结果页再按「马号 + nkId」写回具体马。
+- **关联两级**：场次级优先读卡片里的 `nkRaceId`（采集时写入，见下条）；没有时才用枚举口——主口是 `race.netkeiba.com/top/race_list_sub.html?kaisai_date=`（1 请求/天，当天即给全），回退 `db.netkeiba.com/race/list/{yyyymmdd}/`（部分网络 403）；地方可 0 请求直接构造 `race_id`。马级用赛前出馬表（NAR `nar.*/shutuba.html`、JRA `race.*/shutuba.html`）按归一马名取 `nkId`，结果页再按「马号 + nkId」写回具体马（**马号优先**：国际赛外国馬 JBIS 是罗马字、netkeiba 是片假名，按名字对不上）。
+- **`race_id` 在出馬表采集时就落进卡片**（`src/lib/nk-anchor.js`，2026-11-29）：地方纯计算 0 请求；中央每天 1 请求拿当日 id 列表，按「场码 + R」写进 `races[].nkRaceId`，另记 `nkAnchor{via,ids,missing,at}`。结果层直接读该字段，不再依赖 JBIS 页眉「回/日」——实测该文本**只在赛后渲染**，赛前/当日页眉只有场地名，这是 11-21/22、11-28 三天 JRA 结果整批缺失的根因。存量卡片用 `npm run backfill:nk-anchor -- --dates …` 补锚定（只写 `nkRaceId`/`nkAnchor`，不动马匹数据）。
 - **赛前建的 `race_id` 赛后直接复用**：同一 id 贯穿出馬表与结果页，不需重新锚定；不要用单匹马反查场次（当天马页成绩未回填）。
 - **触发不依赖 JBIS `status=result`**（中央源侧滞后约一周），改按 `startTime` 判是否已开赛。空态分四类：`ok / soft（结果未生成）/ noid（无 race_id）/ error`。
-- **中央 JRA 当天也有结果**：`/race/list/{date}/` 当天较晚才列中央 race_id，但 `race.netkeiba.com/race/result.html?race_id=...` 赛后即有全序。为不依赖枚举口时机，采集器从 JBIS 当日页页眉解析「N回 場 M日」直接构造中央 id（`YYYY + 场码 + 回 + 日 + R`，场码 = JBIS 码 − 100，如 11-08 東京 5回2日 → `202605050201`）；结果页优先 `race.*`（`All_Result_Table`），无结果表时回退 `db.*`（25 列 `race_table_01`）。两套模板统一按表头名解析。
-- 部分网络环境需代理：`RC_NK_PROXY=http://127.0.0.1:10809 npm run collect:results`（Node 22 内置环境代理，零依赖）。CI 对应仓库 secret `RC_NK_PROXY`，该 step 失败只告警不拦发布。
+- **中央 JRA 当天也有结果**：`race.netkeiba.com/race/result.html?race_id=...` 赛后即有全序；结果页优先 `race.*`（`All_Result_Table`），无结果表时回退 `db.*`（25 列 `race_table_01`）。两套模板统一按表头名解析。
+- **解析护栏**：`All_Result_Table` 表尾的「レコード/ラップ」行会凑够列数、首列像名次但没有馬番，不跳过会让整场判 partial 丢库（2026-11-22 東京12R 实例）。
+- 部分网络环境需代理：`RC_NK_PROXY=http://127.0.0.1:10809 npm run collect:results`（Node 22 内置环境代理，零依赖）。CI 对应仓库 secret `RC_NK_PROXY`，该 step 失败只告警不拦发布。本地出馬表采集要顺带锚定 netkeiba id 时，用 `NODE_USE_ENV_PROXY=1 npm run collect`；拿不到列表只会降级为「不写 id」，不影响卡片本身。
+- 探索与实测数据见 [docs/探索-netkeiba出馬表.md](docs/探索-netkeiba出馬表.md)（JRA/NAR 覆盖、字段对照、踩坑清单）。
 
 ### 赛后增量采集与完整性校验
 

@@ -436,11 +436,23 @@ node src/collect-results-tjk.js --dates 2026-11-15 --tracks 3 --dry   # 指定�
   - 修正（2026-11-09 复盘）：初版只依赖 `/race/list/{date}/` 枚举口，该口当天不列中央 id，曾把 11-07/11-08 中央误判为「源侧缺口」。实际上 `race.netkeiba.com/race/result.html?race_id=...` 已有完整结果，只是需要中央 race_id 的另一条构造路径。
 - **关联键**：`raceKey (YYYYMMDD/CCC/RR)` ↔ netkeiba `race_id`（地方 `YYYY+jyo+MMDD+RR`、中央 `YYYY+jyo+回+日+RR`）。`/race/list/{yyyymmdd}/` 一次枚举当天全部 id，按「场码 + R」对齐；中央场码 = JBIS 码 − 100（105 東京→05、108 京都→08）。
   - 枚举口当天未列中央时，从 **JBIS 当日页 title**「`2026年11月8日(日) 5回 東京 2日｜JBISサーチ`」解析 `{kaisai:5, day:2}`，0 请求构造中央 id（`2026050502{RR}`）；每天每场仅 1 个 JBIS 请求，结果缓存。11-07 東京 `202605050101` 与实测一致。实现 `src/lib/nk-race-id.mjs`、`collect-results.js::kaisaiDayOf()`。
+  - **修正（2026-11-29）**：该页眉只在**赛后**渲染 —— 赛前/当日/未来日期 title 只有场地名（实测 11-23 有「5回 東京 6日」，11-29/30、12-05/06 没有），赛前锚定整段失效；叠加 `db.*` 枚举口本机 403，导致 11-21/22、11-28 三个赛日共 72 场中央结果全部落入 `noid`（结果只回看 2 天，错过即永久缺口）。现行方案见 §11.1。
 - **马级对齐**：赛前出馬表 `parseNkShutubaMap()` 得「归一马名 → nkId」（NAR `id="umalink_{id}"`、JRA `href=".../horse/{id}"`），结果页按「马号优先、马名兜底」写回，产出 `horse.nkId`。赛前建的 race_id 赛后直接复用，不做单马反查（当天马页成绩未回填）。
 - **三套模板（`parseNkResult` 按页面自动分派）**：① `All_Result_Table` 表头驱动，`nar.*/result.html`（NAR 14 列）与 `race.*/result.html`（JRA 15 列，多「コーナー通過順」）共用；② `table.race_table_01`（`db.*/race/{id}/`，25 列按 td 顺序，EUC-JP 由 `fetchNkHtml` 解码）作中央回退。中央结果页优先 `race.*`，无结果表才回退 `db.*`。归一出口实现 `src/lib/parse-nk-result.js`，字段口径 `docs/FIELDS.md §3.5`。
 - **落盘**：`data/results/{date}/{track}.json`，`schema: jbis.race.result/v1`，按「日 × 场」与 `data/races/` 对齐；已 `result` 且完整则重跑 0 请求（幂等键 `raceKey`，`--force` 覆盖）。
 - **构建**：`src/build.js::resultsOf()` 按 `raceKey|num` 把 `finish / resultTime / resultMargin / resultPop / resultOdds / resultLast3f / resultBody / nkRaceId / nkId` 合并进扁平行；另出 `derived/results-{date}.json` 与 `index.json::resultDates`。主表「着顺」（1 着强调；异常态显示中文全称徽标、按类别配色，hover 给含义与判定依据）与「最终人气」（`resultPop`，1 番人气高亮；区别于前走 `lastPop`）两列，移动端卡片、分享卡字段白名单、Excel 表头同步（Excel 写全称）。异常态口径单一出处 `src/lib/abnormal-finish.js`，build 阶段生成 `resultLabel / resultDesc / resultAbClass / resultReason`。
 - **空态口径**：`ok / soft（200 无结果表）/ noid（枚举口与构造均无 id）/ error` 分开计数，不能合成一个 fail；另有 `fallback`（中央 db.* 回退命中）单独统计。`noid` 现在只会在枚举口与 JBIS 页眉都拿不到回/日时出现，属真异常。
+
+### 11.1 出馬表期锚定（2026-11-29，方案 A）
+
+- **做法**：出馬表采集时就把 netkeiba `race_id` 写进卡片 —— `races[].nkRaceId` + 文档级 `nkAnchor{scope,via,ids,missing,at}`。实现 `src/lib/nk-anchor.js::attachNkRaceIds()`，在 `collect-races.js` 落盘前调用（`--no-nk-anchor` 可关）。
+- **成本**：地方 NAR 纯计算 **0 请求**（`YYYY+jyo+MMDD+RR`，14 场地实测全中）；中央 JRA **1 请求/日**（`race.netkeiba.com/top/race_list_sub.html?kaisai_date=`，一次给当天全部 id，按「场码 + R」对号入座）。拿不到就只写 null，卡片本身不受影响。
+- **消费方**：`collect-results.js::anchorOf()` 优先级 `卡片 nkRaceId → 枚举口 → 构造兜底`；有锚定的场次连 JBIS 页眉请求都省掉（`needKd` 只在缺锚定时才取）。
+- **幂等/保护**：`attachNkRaceIds` 可重复执行；枚举失败时保留已有 `nkRaceId`（空值不覆盖有值，与 `merge-safe` 同向）；卡片指纹 `fp()` 含 `nkRaceId`，老卡片首次补 id 会触发一次重写。
+- **存量修复**：`npm run backfill:nk-anchor -- --dates …|--until …|--days N`（`src/backfill-nk-anchor.js`，只写两个锚定字段）。
+- **实战验证（2026-11-29）**：补锚定 19 张卡片 / 221 个 id；回填 11-21、11-22、11-28 共 72 场中央结果（`ok=71`，1 场因解析器多出一行「レコード」被判 partial，已修 `parse-nk-result.js`：**无馬番的行一律丢弃**），另补当日 45 场已完赛场次。`verify-results.js` 对这三天 0 报警。
+- **附带修正**：`listMapOf()` 主口改为 `race_list_sub`（`db.*` 403 时不再白等）；`kaisaiDayOf()` 降级为最后兜底。
+- **前端跳转（2026-11-29）**：主表「比赛」列链接改指 netkeiba —— `build.js` 在有 `nkRaceId` 的日本行上覆写 `raceUrl`：**已出结果 → `/race/result.html?race_id=`，未开赛 → `/race/shutuba.html?race_id=`**（地方走 `nar.*`）；无 id 的老场次保留 JBIS 兜底，海外源不动。全库 22747 行日本场次 100% 命中。马名链接仍指 JBIS 马页（netkeiba 马页需逐匹 `nkId`，出馬表页不提供）。
 - **触发**：按 `startTime` 判开赛，不用 JBIS `status=result`；滚动 `--days 2` 天然补 T+1 / T+7 缺口。CI 里由独立档 `results-intraday.yml` 每小时跑（2026-11-16 起不再挂在全量档里），`data/results/` 随该档提交。
 - **增量模式（2026-11-09，同日调整为小时档）**：`--days 1` 跑 **JST 今天 + 昨天**（滚动窗口，跨零点 / 漏抓场次自动补），`--settle-min 10` 要求开赛满 10 分钟，`--min-pop-ratio` 可调人气覆盖阈值（默认 0.8）。定时调度在 **GitHub Actions** `.github/workflows/results-intraday.yml`：cron `0 0-12 * * *`（UTC 整点 0–12 时 = 北京 8:00–20:00 每 1 小时），共用 `concurrency: group: pages`，`workflow_dispatch` 可手动触发。步骤 = 采集 → `src/verify-results.js` 全库体检 → 按 `.results-dirty` 决定是否 build / commit `data/results/` / 部署 Pages → 日志 artifact + Gate 告警。GitHub cron 排队可能延迟，靠滚动窗口 + 开赛时间 + 幂等兜住。欧美源拆到独立档 `.github/workflows/results-intraday-rp.yml`（cron `0 0,6,12 * * *` = 北京 8/14/20 点每 6 小时，同 `--days 1` 口径），此前同档混跑 30 分钟一版。
 - **完整性校验（`src/lib/result-completeness.js`，纯本地）**：判 `partial` 的条件 = 结果为空 / 无数字着顺 / 名次缺号 / 结果行数 < 出馬表头数−2（只放前三名）/ 最大着顺明显不足 / 数字名次行的人气覆盖率 < 80%。`partial` **不入库**，下一轮自动重抓；已落盘缓存也要通过同一校验才算幂等命中。`除 / 中 / 失 / 取 / 止` 合法且不要求人气。

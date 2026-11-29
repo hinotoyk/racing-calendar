@@ -23,7 +23,7 @@ import { nkNameKey } from "./lib/parse-netkeiba.js";
 import { parseNkResult, parseNkShutubaMap } from "./lib/parse-nk-result.js";
 import { checkCompleteness } from "./lib/result-completeness.js";
 import {
-  raceListUrl, parseRaceList, listKeyOfRaceId, expectedListKey,
+  raceListUrl, raceListSubUrl, parseRaceList, listKeyOfRaceId, expectedListKey,
   raceIdOf, scopeOfRaceId, resultUrlOf, legacyResultUrlOf, shutubaUrlOf,
 } from "./lib/nk-race-id.mjs";
 
@@ -105,18 +105,25 @@ function readResult(date, track) {
 }
 
 // ---------- 关联：场次级 ----------
+// 枚举口优先级：race.* 的 race_list_sub（本机可达、当天即全）→ db.* 的 /race/list/（部分网络 403）
+// 卡片里已有 nkRaceId 的场次根本不走这里（0 请求）
 async function listMapOf(date) {
-  try {
-    const html = await fetchNkHtml(raceListUrl(date));
-    await sleep(DELAY);
-    const ids = parseRaceList(html ?? "");
-    const map = new Map();
-    for (const id of ids) map.set(listKeyOfRaceId(id), id);
-    return map;
-  } catch (e) {
-    console.log(`[results] ${date} 枚举口失败: ${e.message} → 仅用构造兜底`);
-    return new Map();
+  const ids = new Set();
+  for (const url of [raceListSubUrl(date), raceListUrl(date)]) {
+    try {
+      const html = await fetchNkHtml(url);
+      stats.requests++;
+      await sleep(DELAY);
+      for (const id of parseRaceList(html ?? "")) ids.add(id);
+      if (ids.size) break;
+    } catch (e) {
+      console.log(`[results] ${date} 枚举口 ${url.includes("race_list_sub") ? "race.*" : "db.*"} 失败: ${e.message}`);
+    }
   }
+  const map = new Map();
+  for (const id of ids) map.set(listKeyOfRaceId(id), id);
+  if (!map.size) console.log(`[results] ${date} 枚举口无 race_id → 仅用卡片锚定/构造兜底`);
+  return map;
 }
 // 中央 race_id 的「回 / 日」来自 JBIS 当日页 title：
 //   「2026年11月8日(日) 5回 東京     2日｜JBISサーチ」→ { kaisai: 5, day: 2 }
@@ -140,11 +147,17 @@ async function kaisaiDayOf(date, track) {
   kdCache.set(key, kd);
   return kd;
 }
-function anchorOf(date, track, no, listMap, kd) {
-  const key = expectedListKey(track, no);
+async function anchorOf(race, date, track, listMapLazy, kd) {
+  // ① 卡片里的锚定 id（采集时写入，赛后直接复用；0 请求、不受枚举口时机影响）
+  //    放在最前面且不触发 listMapLazy：整日都锚定时连 1 个枚举请求都不用发
+  if (race?.nkRaceId) return { id: race.nkRaceId, via: "card" };
+  // ② 日级枚举口
+  const listMap = await listMapLazy();
+  const key = expectedListKey(track, race.no);
   const id = key ? listMap.get(key) : null;
   if (id) return { id, via: "list" };
-  const built = raceIdOf(date, track, no, kd ?? {}); // 地方直接构；中央用回/日
+  // ③ 构造兜底：地方直接构；中央需「回/日」（JBIS 页眉，仅赛后可用）
+  const built = raceIdOf(date, track, race.no, kd ?? {});
   return built ? { id: built, via: kd ? "built+kaisai" : "built" } : null;
 }
 
@@ -255,7 +268,9 @@ for (const date of dates) {
       console.log(`[prefilter] ${date} ${track} ${doc.venue} 已完整 ${started.length} 场 → 跳过`);
       continue;
     }
-    const kd = scope === "central" ? await kaisaiDayOf(date, track) : null;
+    // 页眉「回/日」只在「中央 + 卡片没锚定 id」时才需要取（赛前页眉不渲染，仅作最后兜底）
+    const needKd = scope === "central" && todo.some((r) => !r.nkRaceId);
+    const kd = needKd ? await kaisaiDayOf(date, track) : null;
     if (kd) console.log(`[results] ${date} ${track} 页眉 ${kd.kaisai}回${kd.day}日 → 构造中央 race_id`);
     const todoKeys = new Set(todo.map((r) => r.raceKey));
     console.log(`[results] ${date} ${track} ${doc.venue} (${scope}) 待抓 ${todo.length} 场 / 已入库 ${prevByKey.size}`);
@@ -270,7 +285,7 @@ for (const date of dates) {
         continue;
       }
       budget--;
-      const anchor = anchorOf(date, track, race.no, await listMapLazy(), kd);
+      const anchor = await anchorOf(race, date, track, listMapLazy, kd);
       if (!anchor) {
         stats.noid++;
         console.log(`  [noid ] ${pad2(race.no)}R ${race.raceKey} 枚举口/构造均无 race_id`);
@@ -367,16 +382,24 @@ for (const date of dates) {
 
     if (!DRY && out.length) {
       const file = resultFile(date, track);
+      // 不丢已有场次：`--limit` / 部分失败 / 中途重跑时，已入库的 race 必须留着
+      // （2026-11-29 实测踩坑：`--limit 2` 一次把 12 场的文件覆写成 2 场）
+      const prev = readResult(date, track);
+      const have = new Set(out.map((r) => r.raceKey));
+      const kept = (prev?.races ?? []).filter((r) => r.raceKey && !have.has(r.raceKey));
+      const races = [...kept, ...out].sort((a, b) => a.no - b.no);
       fs.mkdirSync(path.dirname(file), { recursive: true });
       const body = {
         schema: "jbis.race.result/v1",
         date, track, venue: doc.venue, scope,
         source: "netkeiba",
         updatedAt: new Date().toISOString(),
-        races: out.sort((a, b) => a.no - b.no),
+        races,
       };
       fs.writeFileSync(file, JSON.stringify(body, null, 2) + "\n");
-      console.log(`[results] 落盘 ${path.relative(process.cwd(), file)} (${out.length} 场)${DRY ? " [DRY 未写]" : ""}`);
+      console.log(
+        `[results] 落盘 ${path.relative(process.cwd(), file)} (${races.length} 场${kept.length ? `，保留 ${kept.length} 场旧记录` : ""})`
+      );
     } else if (DRY && out.length) {
       console.log(`[results] ${date} ${track} ${out.length} 场 [DRY 未写盘]`);
     }

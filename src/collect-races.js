@@ -13,6 +13,7 @@ import { enrichSilks, saveSilkCaches, silkStats } from "./lib/silks.js";
 import { attachJbisNames, saveJbisNames, jbisNameStats } from "./lib/jbis-name.js";
 import { venueName, scopeOf } from "./race-config.js";
 import { inheritFrame } from "./lib/frame-inherit.mjs";
+import { attachNkRaceIds } from "./lib/nk-anchor.js";
 
 const DATA_DIR = path.resolve("data", "races");
 const PED_DIR = path.resolve("data", "pedigree");
@@ -34,6 +35,8 @@ const TRACK_ARG = argOf("--tracks");
 const NO_NAMES = argv.includes("--no-names");
 const NAME_CONC = parseInt(argOf("--name-conc") ?? "1", 10);
 const NAME_DELAY = parseInt(argOf("--name-delay") ?? "1200", 10);
+// netkeiba race_id 锚定（docs/探索-netkeiba出馬表.md）：地方 0 请求，中央 1 请求/日
+const NO_NK_ANCHOR = argv.includes("--no-nk-anchor");
 
 function jstToday() {
   const p = new Intl.DateTimeFormat("en-CA", {
@@ -286,6 +289,8 @@ for (const date of DATES) {
       const dayHtml = await fetchHtml(url);
       await sleep(DELAY_MS);
       const doc = await collectTrack(date, e.track, dayHtml, existing);
+      // netkeiba race_id 锚定：让结果层直接读卡片字段，不再依赖 JBIS 页眉「回/日」（赛前不渲染）
+      if (!NO_NK_ANCHOR) await attachNkRaceIds(doc, { log: (m) => console.log(m) });
       await enrichPedigree(doc);
 
       let writtenDoc = doc;
@@ -295,6 +300,7 @@ for (const date of DATES) {
           (d?.races ?? []).map((r) => [
             r.no,
             r.heads,
+            r.nkRaceId ?? "",   // 锚定 id 变化也要重写（老卡片首次补 id 时走这条）
             (r.runners ?? []).map(
               (x) =>
                 `${x.horse?.id}:${x.num}:${x.frame}:${x.sex ?? ""}${x.age ?? ""}:${x.silk?.url ?? ""}:${x.horse?.name ?? ""}:${x.horse?.nameEn ?? ""}`
