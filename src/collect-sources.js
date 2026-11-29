@@ -7,6 +7,7 @@ import path from "node:path";
 import { readGz } from "./lib/bundle.js";
 import { guardOverwrite } from "./lib/guard.js";
 import { writeDocSafe } from "./lib/write-safe.js";
+import { fingerprint } from "./lib/fingerprint.mjs";
 import { getSource } from "./sources/registry.js";
 
 const argv = process.argv.slice(2);
@@ -47,12 +48,8 @@ function summarize(doc) {
   return { races: doc.races.length, decoded, runners };
 }
 
-// 幂等指纹（与 JBIS 采集器同规则）：赛事数 / 头数 / 马ID:番号 一致则跳过
-function fingerprint(doc) {
-  return JSON.stringify(
-    (doc.races ?? []).map((r) => [r.no, r.heads, (r.runners ?? []).map((x) => `${x.horse?.id}:${x.num}`)])
-  );
-}
+// 幂等指纹见 src/lib/fingerprint.mjs（2026-11-29 扩维：骑手/负重/going/raceStage/星级都进指纹，
+// 原实现只比 [场次, 头数, 马ID:番号]，导致一天多档也刷不出变化）
 
 const src = await getSource(SOURCE);
 console.log(`== source: ${src.id} (${src.label ?? ""})`);
@@ -71,6 +68,22 @@ const units = await src.collect({
 const manifest = readJson(manifestFile) ?? { schema: "jbis.race.manifest/v1", updatedAt: null, dates: {} };
 let written = 0;
 let skipped = 0;
+
+// ---------- 窗口守卫（2026-11-29）----------
+// SL 的 racecards 索引只有「英国当天」一份快照，并在英国 00:00 翻页（任意其他日期 URL 一律
+// 307 回 /racecards，?date= 被忽略）。一旦调度漂过午夜，前一日的英国卡就永久抓不到 ——
+// 11-23 与 11-28 两次整批丢失都是这个形态，而且当时没有任何报警。
+// 这里把「产出日期早于英国当天」显式报出来（GitHub Actions 会把 ::warning:: 收进摘要）。
+// 反向不报：产出日期晚于英国当天属正常（美加夜场按 SL 标签落到次日目录）。
+if (units.length) {
+  const ukToday = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+  const stale = [...new Set(units.map((u) => u.date).filter((d) => d < ukToday))];
+  if (stale.length) {
+    console.log(
+      `::warning::本轮产出日期 ${stale.join(",")} 早于英国当天 ${ukToday} —— 已跨过英国午夜，前一日的卡可能已永久丢失`
+    );
+  }
+}
 
 for (const { date, file, doc } of units) {
   if (DATES && !DATES.includes(date)) continue;
@@ -116,11 +129,19 @@ for (const { date, file, doc } of units) {
     localTimeZone: doc.localTimeZone,
     ...summarize(saved),
     status: saved.races.some((r) => (r.runners?.length ?? 0) > 0) ? "ok" : "pending",
-    capturedAt: keepExisting ? existing.capturedAt ?? new Date().toISOString() : new Date().toISOString(),
+    // capturedAt 只在「本轮真的重写了这份文档」时刷新：内容未变（same）就沿用已存值，
+    // 否则一天多档会把 manifest 刷成「每次都不一样」→ 产生空提交与空部署（2026-11-29）
+    capturedAt: same ? existing?.capturedAt ?? new Date().toISOString() : new Date().toISOString(),
   };
 }
 
-manifest.updatedAt = new Date().toISOString();
-fs.mkdirSync(DATA_DIR, { recursive: true });
-fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, 2));
-console.log(`manifest -> ${manifestFile}（written=${written} skipped=${skipped}）`);
+// 没有任何文档被改写 → manifest 不落盘：避免「内容没变但 updatedAt 变了」驱动的空提交/空部署。
+// 注意这条收尾行必须照常打印（CI 用 grep '^manifest -> ' 判定采集是否正常收尾）。
+if (written === 0) {
+  console.log(`manifest -> 未改写（written=0 skipped=${skipped}，本轮无实质变更）`);
+} else {
+  manifest.updatedAt = new Date().toISOString();
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, 2));
+  console.log(`manifest -> ${manifestFile}（written=${written} skipped=${skipped}）`);
+}

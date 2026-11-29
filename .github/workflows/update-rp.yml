@@ -1,22 +1,41 @@
 name: update-data · 全量采集（欧美源）
 
 # 欧美源全量：Racing Post（经 Sporting Life）出馬表 → 构建 → 落库 data/ → 重新部署 Pages
-#   英国 14:00 = UTC 14:00 = 北京 22:00（2026-11-16 由合并档 update-data.yml 拆出；欧美源定在 14:00）
-# 为什么是 14:00 而不是更晚：
-#   GitHub schedule 实测晚 3–6 小时才启动，原 18:00 档多次落到 21:13–23:51；一旦跨过英国 00:00，
-#   SL 的「当天索引」就翻页，当天欧美卡永久错过（11-11 即此例；11-07 是 RP 步骤 120min 超时）。
-#   14:00 档留足 8 小时余量，即使漂到 22:00 仍在英国当天内。
-#   代价：英美深夜场地（Charles Town / Mountaineer / Remington Park 这类英国 23:00 后才开跑的）
-#   此时还没进 SL 索引，抓不到 —— 这些场次本就多是 0 头占位。
+#
+# ## 为什么是一天三档（2026-11-29 重构）
+# SL 的 racecards 索引**只有「英国当天」一份快照**，且在英国 00:00 翻页（任意其他日期 URL
+# 一律 307 回 /racecards，?date= 参数被忽略）。也就是说当天英国卡只能在英国当天内抓到，
+# 缺一次即永久丢失（11-11 / 11-23 / 11-28 三次实例）。
+#
+# 而 GitHub schedule 的启动延迟是**系统性**的：实测 13 个样本，中位 +8.8 小时、最坏 +9.9 小时。
+# 原单一 14:00Z 档因此实际启动于英国 22:48~23:54，离午夜只剩 0.1~1.2 小时 —— 11-23 与 11-28
+# 的整批丢卡都发生在那个尾巴上。
+#
+# 新方案：三档 + 只做增量，任一天至少有三次机会落在英国白天内。
+#   档1 05:00Z（名义英国 05:00 / 典型实际 13:48）：兜底，余量 9 小时 → 漂到 14:54 仍当天
+#   档2 09:00Z（典型 17:48）：非 runner 名单落地后的校正
+#   档3 12:00Z（典型 20:48）：全景快照（含美国早场）
+# 三档都跑 --countries all：SL 一份索引本就包含所有国家，按赛区拆只省请求却要多维护 workflow。
+#
+# ## 幂等与增量
+# 重复执行由 collect-sources.js 的 fingerprint + guardOverwrite + writeDocSafe 三道闸保证：
+# 内容未变则跳过写盘（[same]），一轮暖缓存重跑约 46 次请求 / 2 分钟。指纹已扩维到
+# 骑手/负重/going/raceStage/Timeform 星级（见 src/lib/fingerprint.mjs），所以后两档能真正
+# 刷新当天变化；而「无实质变更」时不动 manifest → 不产生空提交、不触发 Pages 部署。
+#
 # 日本源见 update-jbis-full.yml（UTC 18:00）；枠順补采见 update-jbis.yml（UTC 03:00 / 15:00）；
 # 赛果由 results-intraday*.yml 负责，本档只抓赛前卡片。
-# 三个档共用 concurrency group `pages` 串行发布：GITHUB_TOKEN 的 push 不触发 deploy.yml，
-# 所以每个档都必须自己 build + 发布 Pages。
+# 三档共用 concurrency group `pages` 串行发布（collect 与 deploy 拆成两个 job：collect 按档
+# 分组建制、deploy 统一进 `pages` 组，避免三档互相吞并 pending 又被 Pages 并发部署撞车）。
+# GITHUB_TOKEN 的 push 不触发 deploy.yml，所以每个档都必须自己 build + 发布 Pages。
+#
 # 前置要求：Settings → Pages → Source = GitHub Actions；
 #           Settings → Actions → General → Workflow permissions = Read and write permissions
 on:
   schedule:
-    - cron: '0 14 * * *'   # UTC 14:00 = 英国 14:00 / 北京 22:00 · RP --countries all
+    - cron: '0 5 * * *'    # 档1 兜底 · 名义英国 05:00 / 典型实际 13:48
+    - cron: '0 9 * * *'    # 档2 校正 · 典型实际 17:48
+    - cron: '0 12 * * *'   # 档3 全景 · 典型实际 20:48
   workflow_dispatch:
 
 permissions:
@@ -24,17 +43,18 @@ permissions:
   pages: write      # 发布 Pages
   id-token: write
 
-concurrency:
-  group: pages      # 与 update-jbis-full.yml / update-jbis.yml / deploy.yml 共用，避免并发发布
-  cancel-in-progress: false
-
 jobs:
-  update:
+  # ── 采集 ────────────────────────────────────────────────────────────────────
+  # 每档独立 concurrency 组：GitHub 每个组只保留 1 个 pending，共用组时第三档会被
+  # 静默丢弃且不报错，所以这里必须按 cron 表达式分组建制。
+  collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 180  # RP 120 + build 15 + 提交/发布/诊断余量（平台上限 360min）
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 180  # RP 120 + backfill 60 + build 15 的并集余量（平台上限 360min）
+    concurrency:
+      group: rp-${{ github.event.schedule || 'manual' }}
+      cancel-in-progress: false
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
 
@@ -43,11 +63,11 @@ jobs:
           node-version: 22
 
       # Sporting Life 对数据中心 IP 的容忍度未验证 → 失败只告警，不阻断其它数据落库
-      # countries=all：GB/IRE/USA/... 全国家（SL racecards index 只滚出「当天」的会议，
-      # 各国当日卡必须在各自的「当天窗口」内抓到，缺一次即错过——育马者杯 Keeneland 10-30/31 即为例证）
+      # countries=all：GB/IRE/FR/USA/... 全国家（SL racecards index 只滚出「英国当天」的会议）
       # 超时 120min：历史实测 RP 需 46–55min；9fd66f6 曾设 25min，#22/#23 两次被砍在 25.2min 却判 success
       # 分级闸门：rp-verdict.txt 默认写 FAIL，只有「退出码 0 + 打印 manifest -> 收尾行」才覆盖为 OK；
       #   step 被超时 kill 时文件已落盘为 FAIL，末尾 Gate 读到会让 job 标红（Deploy 已先行，数据照常发布）
+      # 注：「无实质变更」的档也会打印 `manifest -> 未改写（...）`，同样满足上面这条收尾判据。
       - name: Collect Racing Post (via Sporting Life)
         id: rp
         timeout-minutes: 120
@@ -70,12 +90,14 @@ jobs:
       # 美国夜场卡片常在 SL 首次采集时还没放出馬表（races 有、runners 空）→ 事后用历史单场
       # 结果页 rides 回填（racecards 对历史日期 307，无法重采）。只处理 pending 文档；
       # 已补好则 0 请求、0 改动，不产生提交。教训见 2026-11-23：278 场空壳无人补。
+      # 只在档1（05:00Z）跑：此时前一夜的美洲夜场刚跑完，结果页齐备；三档都跑只会对尚未
+      # 开跑的场次反复撞 404，白耗请求。
       - name: Backfill pending RP racecards
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 5 * * *'
         timeout-minutes: 60
         continue-on-error: true
         run: node src/backfill-rp-pending.js --delay 900 2>&1 | tee -a test-logs/rp.log
 
-      # 构建：数据归一 + _site 产出（_site 本身不入库）
       # 保险丝：本轮写盘若把已有字段洗成空（「无值覆盖有值」），按字段级合并规则自动补回。
       # 判据见 src/lib/merge-safe.mjs；审计白名单：海外 frame（本来就没有枠）与 data/clears.json
       # 登记过的人为纠正。修复结果会随本档的 data 提交一起落库。
@@ -98,7 +120,9 @@ jobs:
         if: always()
         run: node src/ci-summary.js --rp --no-jbis
 
+      # changed 供 deploy job 判断「要不要发布」：无实质变更的档不部署（方案 D）。
       - name: Commit data changes
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -106,29 +130,28 @@ jobs:
           # data/silks/：按马主去重的彩衣图（collect 内下载），必须一起入库——否则本次部署能显示、
           #   下次 checkout 缺图 → 缓存命中不再重下 → 页面永久 404（2026-11-05 修）
           git add data/races/ data/pedigree/ data/silks/
-          if ! git diff --cached --quiet; then
-            git commit -m "data: auto collect rp $(date -u +%Y-%m-%dT%H:%MZ)"
-            # 运行期间 main 可能被推进 → push 前 rebase；冲突则放弃本次（下次调度自动重算）
-            git pull --rebase origin main || { git rebase --abort; echo "::error::远端冲突，本次数据提交放弃"; exit 1; }
-            git push origin "HEAD:$GITHUB_REF_NAME"
-            echo "::notice::data 已更新并推送"
-          else
-            echo "::notice::无变化，跳过提交"
+          if git diff --cached --quiet; then
+            echo "::notice::无变化，跳过提交与部署"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          git commit -m "data: auto collect rp $(date -u +%Y-%m-%dT%H:%MZ)"
+          # 运行期间 main 可能被推进 → push 前 rebase；冲突则放弃本次（下次调度自动重算）
+          git pull --rebase origin main || { git rebase --abort; echo "::error::远端冲突，本次数据提交放弃"; exit 1; }
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "::notice::data 已更新并推送"
 
-      # 更新完必须重新部署静态页面：由本 workflow 直接发布（不依赖 push 触发 deploy.yml）
+      # 静态站点工件：供 deploy job 取用（跨 job 传递走 Pages 的标准 artifact）
       - name: Configure Pages
+        if: steps.commit.outputs.changed == 'true'
         uses: actions/configure-pages@v5
 
-      - name: Upload artifact
+      - name: Upload Pages artifact
+        if: steps.commit.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-
-      # 统一封装：等工件索引落盘 + 同 job 内重试，规避 deploy-pages 的 0 秒瞬时失败
-      - name: Deploy to Pages
-        id: deployment
-        uses: ./.github/actions/deploy-pages-safe
 
       # 运行日志（always 上传，便于排查采集失败/为空）
       - name: Upload run logs
@@ -144,7 +167,7 @@ jobs:
 
       # 摘要判 FAIL 时让 job 显式失败（放最后，保证上面的 artifact 已经上传）
       # 两个信号：verdict.txt（ci-summary 的 OK/WARN/FAIL）+ rp-verdict.txt（RP 是否正常收尾）
-      # Deploy to Pages 在本步之前 → FAIL 只标红报警，页面和数据照常发布
+      # 注意：数据已在上面推送；deploy job 用 always() 兜住这一步的失败，页面照常发布。
       - name: Gate on diagnostics
         if: always()
         run: |
@@ -155,3 +178,26 @@ jobs:
             echo "::error::采集/构建异常，见 update-rp-log artifact 的 summary.log 与 requests-*.jsonl"
             exit 1
           fi
+
+  # ── 发布 ────────────────────────────────────────────────────────────────────
+  # 只有本轮确实提交了数据才发布；无变更的档到此结束，不碰 Pages。
+  # 独立 job 声明的 environment 是本 run 内的唯一一个（deploy.yml 记录过：同 run 第二个
+  # 声明 github-pages 的 job 会调度失败），跨档并发由 concurrency `pages` 串行化。
+  deploy:
+    needs: collect
+    if: always() && needs.collect.result != 'cancelled' && needs.collect.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      # 统一封装：等工件索引落盘 + 同 job 内重试，规避 deploy-pages 的 0 秒瞬时失败
+      - name: Deploy to Pages
+        id: deployment
+        uses: ./.github/actions/deploy-pages-safe

@@ -179,8 +179,15 @@ src/collect-sources.js 通用多源采集入口
   无法从零依赖采集器直连。同属 RP 集团的 **sportinglife.com** 承载同一份 racecards 数据
   （RP verdict / Timeform 星级 / RP 官方卡片），且 robots.txt 无任何 Disallow —— 适配器以
   SL 为抓取层，`doc.fetchLayer` 标注；RP 直连探测保留在 `probe()`，解封即可切换。
-- **数据窗口**：SL 只提供「英国当天」的卡片（日期 URL 307 回当日页）；美国夜场的
-  `race.date` 标签可能是场地当地次日，按标签落盘到对应日期目录。
+- **数据窗口**：SL 只提供**「英国当天」的一份索引快照**，并在**英国 00:00 翻页** —— 任意其他
+  日期 URL 一律 307 回 `/racecards`，`?date=` 参数被忽略。因此当天英国卡只能当天抓到，缺一次
+  即永久丢失（11-11 / 11-23 / 11-28 三次实例）。美国夜场的 `race.date` 标签可能是场地当地次日，
+  按标签落盘到对应日期目录。
+- **采集档**：一天三档 `05:00 / 09:00 / 12:00` UTC（`update-rp.yml`），名义对应英国
+  05:00 / 09:00 / 12:00。为什么是三次：GitHub schedule 的启动延迟是系统性的（实测 13 个样本，
+  中位 +8.8h、最坏 +9.9h），单一 14:00Z 档实际落在英国 22:48~23:54，离午夜只剩 0.1~1.2h。
+  三档 = 三次落在英国白天的机会。重跑由幂等指纹短路（内容未变则不写盘、不动 manifest、
+  不部署），暖缓存一次约 46 请求 / 2 分钟。详见 `docs/PLAN-rp-schedule.md`。
 - **请求结构**：当日页 1 次（会议 + 场次 meta + 单场链接）→ 单场页 1 次/场（rides）→
   马匹档案 1 次/马（父 / 母 / 母父，缓存于 `data/pedigree/rp/horse/{id}.json`）。
 
@@ -191,7 +198,7 @@ src/collect-sources.js 通用多源采集入口
 | `race.startTime` | 源展示的钟面时间 | 英国当地（Europe/London） | JST |
 | `race.startTimeTz` | startTime 的时区 | `Europe/London` | `Asia/Tokyo`（build 缺省补齐） |
 | `race.startTimeInstant` | 绝对时刻（ISO8601 含偏移） | 适配器计算 | build 按 +09:00 补齐 |
-| `doc.date` | 场地当地比赛日标签 | `10-22`（US 夜场可能是当地次日） | JST 比赛日 |
+| `doc.date` | 场地当地比赛日标签 | `10-22`（US 夜场可能是当地次日）<sup>†</sup> | JST 比赛日 |
 | `doc.timeZone` | 展示口径时区 | `Europe/London` | `Asia/Tokyo` |
 | `doc.localTimeZone` | date 标签口径时区（场地） | 按国家映射（USA 场个别覆写） | `Asia/Tokyo` |
 | `race.startTimeLocal` | 场地当地钟面 | 例：Belmont `12:10` | 同 startTime |
@@ -199,6 +206,13 @@ src/collect-sources.js 通用多源采集入口
 > SL 的 `time` 一律是英国当地时间（实测：Abu Dhabi 13:00 = 当地 17:00、Belmont 17:10 = 当地 12:10、
 > Turffontein 10:35 = 当地 12:35）；`date` 是场地当地比赛日。跨英国午夜的美国夜场，
 > 由 `raceInstant()` 用场地时区反推正确的英国日历日，再生成 `startTimeInstant`。
+>
+> <sup>†</sup> **存疑（2026-11-29，待专项核对）**：同一 Del Mar 会议、同一当地日期（11-28）的 9 场，
+> SL 给出两个 `race.date` —— R1–R7（英国 20:30–23:35）标 `11-28`，R8–R9（英国 00:05–00:35）标 `11-29`。
+> 只有「英国日历日」能解释这个切分，与本节「`date` 是场地当地比赛日」的声明冲突；若标签确为英国日，
+> 则 `raceInstant()` 对跨午夜场次会多推一天（现存样本 `data/races/2026-11-28/rp-99.json.gz`
+> 标签 11-28 / instant `2026-11-29T00:00Z`）。影响所有英国午夜后开跑的北美场次。
+> 详见 `docs/PLAN-rp-schedule.md` §8，**不要与调度改动混做**。
 
 Excel 末尾新增「源」「発走(基準時刻)」两列；区分含 `overseas`（海外）。
 

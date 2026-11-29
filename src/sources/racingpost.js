@@ -408,6 +408,19 @@ export async function collect({
     if (limit && fetched >= limit) break;
   }
 
+  // 覆盖率自检（2026-11-29）：索引里有、但一份文档都没产出的会议 = 整场丢失。
+  // 11-28 的形态是过滤后 picked=0（索引已翻到次日，当天英国卡整批消失），而这种时候
+  // collect 的日志与「今天没赛」长得一模一样，所以必须显式报出来。
+  const produced = [...byDate.values()].flatMap((m) => [...m.values()]);
+  const withRunners = produced.filter((d) => d.races.some((r) => (r.runners?.length ?? 0) > 0)).length;
+  log(`[coverage] 索引会议 ${meetings.length} / 选中 ${picked.length} / 落盘 ${produced.length}（有出马 ${withRunners}）`);
+  // 只在「按国家筛」时报警：带 --tracks 的定向补采本来就可能 0 命中（该场地今天没赛），不算异常。
+  if (!picked.length && !tracks) {
+    log(`::warning::索引里没有任何符合 countries=${JSON.stringify(countries)} 的会议 —— 可能已跨过英国午夜（当天卡已翻页），或当天确实无赛`);
+  } else if (picked.length && !withRunners) {
+    log(`::warning::选中的 ${picked.length} 场会议全部没有出馬表 —— 采集可能失败，或卡片尚未发布`);
+  }
+
   // 父父补全（借道 JBIS 馬検索）+ 名字解析缓存
   if (pedigree) {
     await enrichSireSire([...byDate.values()].flatMap((m) => [...m.values()]), { lookup, log });
