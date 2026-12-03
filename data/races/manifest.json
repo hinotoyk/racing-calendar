@@ -1,6 +1,6 @@
 {
   "schema": "jbis.race.manifest/v1",
-  "updatedAt": "2026-12-03T14:03:06.678Z",
+  "updatedAt": "2026-12-04T00:00:00+09:00",
   "dates": {
     "2026-10-22": {
       "218": {
@@ -10102,7 +10102,8 @@
         "decoded": 12,
         "runners": 133,
         "status": "ok",
-        "capturedAt": "2026-12-02T00:00:00+09:00"
+        "capturedAt": "2026-12-02T00:00:00+09:00",
+        "lastError": "2026-12-04T00:00:00+09:00 This operation was aborted"
       },
       "223": {
         "venue": "笠松",
@@ -10111,7 +10112,8 @@
         "decoded": 12,
         "runners": 123,
         "status": "ok",
-        "capturedAt": "2026-12-02T00:00:00+09:00"
+        "capturedAt": "2026-12-02T00:00:00+09:00",
+        "lastError": "2026-12-04T00:00:00+09:00 This operation was aborted"
       },
       "227": {
         "venue": "園田",
@@ -10120,7 +10122,8 @@
         "decoded": 12,
         "runners": 122,
         "status": "ok",
-        "capturedAt": "2026-12-02T00:00:00+09:00"
+        "capturedAt": "2026-12-02T00:00:00+09:00",
+        "lastError": "2026-12-04T00:00:00+09:00 This operation was aborted"
       },
       "tjk:10": {
         "source": "tjk",
@@ -10209,7 +10212,8 @@
         "decoded": 0,
         "runners": 0,
         "status": "pending",
-        "capturedAt": "2026-12-02T00:00:00+09:00"
+        "capturedAt": "2026-12-02T00:00:00+09:00",
+        "lastError": "2026-12-04T00:00:00+09:00 This operation was aborted"
       },
       "107": {
         "venue": "中京",
@@ -10218,7 +10222,8 @@
         "decoded": 0,
         "runners": 0,
         "status": "pending",
-        "capturedAt": "2026-12-02T00:00:00+09:00"
+        "capturedAt": "2026-12-02T00:00:00+09:00",
+        "lastError": "2026-12-04T00:00:00+09:00 This operation was aborted"
       },
       "109": {
         "venue": "阪神",
@@ -10227,7 +10232,8 @@
         "decoded": 0,
         "runners": 0,
         "status": "pending",
-        "capturedAt": "2026-12-02T00:00:00+09:00"
+        "capturedAt": "2026-12-02T00:00:00+09:00",
+        "lastError": "2026-12-04T00:00:00+09:00 This operation was aborted"
       },
       "231": {
         "venue": "高知",
@@ -10236,7 +10242,8 @@
         "decoded": 12,
         "runners": 123,
         "status": "ok",
-        "capturedAt": "2026-12-02T00:00:00+09:00"
+        "capturedAt": "2026-12-02T00:00:00+09:00",
+        "lastError": "2026-12-04T00:00:00+09:00 This operation was aborted"
       },
       "232": {
         "venue": "佐賀",
@@ -10245,7 +10252,95 @@
         "decoded": 0,
         "runners": 0,
         "status": "pending",
-        "capturedAt": "2026-12-02T00:00:00+09:00"
+        "capturedAt": "2026-12-02T00:00:00+09:00",
+        "lastError": "2026-12-04T00:00:00+09:00 This operation was aborted"
+      }
+    },
+    "2026-12-06": {
+      "106": {
+        "venue": "中山",
+        "scope": "central",
+        "races": 0,
+        "decoded": 0,
+        "runners": 0,
+        "status": "pending",
+        "capturedAt": "2026-12-04T00:00:00+09:00",
+        "lastError": "2026-12-04T00:00:00+09:00 fetch failed"
+      },
+      "107": {
+        "venue": "中京",
+        "scope": "central",
+        "races": 0,
+        "decoded": 0,
+        "runners": 0,
+        "status": "pending",
+        "capturedAt": "2026-12-04T00:00:00+09:00",
+        "lastError": "2026-12-04T00:00:00+09:00 This operation was aborted"
+      },
+      "109": {
+        "venue": "阪神",
+        "scope": "central",
+        "races": 12,
+        "decoded": 12,
+        "runners": 145,
+        "status": "ok",
+        "capturedAt": "2026-12-04T00:00:00+09:00"
+      },
+      "231": {
+        "venue": "高知",
+        "scope": "local",
+        "races": 12,
+        "decoded": 12,
+        "runners": 126,
+        "status": "ok",
+        "capturedAt": "2026-12-04T00:00:00+09:00"
+      },
+      "232": {
+        "venue": "佐賀",
+        "scope": "local",
+        "races": 1,
+        "decoded": 1,
+        "runners": 12,
+        "status": "ok",
+        "capturedAt": "2026-12-04T00:00:00+09:00"
+      }
+    },
+    "2026-12-07": {
+      "211": {
+        "venue": "水沢",
+        "scope": "local",
+        "races": 0,
+        "decoded": 0,
+        "runners": 0,
+        "status": "pending",
+        "capturedAt": "2026-12-04T00:00:00+09:00"
+      },
+      "219": {
+        "venue": "船橋",
+        "scope": "local",
+        "races": 0,
+        "decoded": 0,
+        "runners": 0,
+        "status": "pending",
+        "capturedAt": "2026-12-04T00:00:00+09:00"
+      },
+      "224": {
+        "venue": "名古屋",
+        "scope": "local",
+        "races": 0,
+        "decoded": 0,
+        "runners": 0,
+        "status": "pending",
+        "capturedAt": "2026-12-04T00:00:00+09:00"
+      },
+      "232": {
+        "venue": "佐賀",
+        "scope": "local",
+        "races": 0,
+        "decoded": 0,
+        "runners": 0,
+        "status": "pending",
+        "capturedAt": "2026-12-04T00:00:00+09:00"
       }
     }
   },
