@@ -35,11 +35,13 @@
  *     上下相邻两格的颜色直接相接成一条竖带（同枠的产驹一眼连成一段）；右侧紧跟**彩衣**列
  *     （马主勝負服小图，高 19px×系数、等比、白底细描边）。参考站是「马号 彩衣」两列挨着，
  *     色带负责扫读、彩衣负责辨认马主，二者互补，不能只留其一。
- *   · **宿主联动 + 前走列（v2.6.0，2026-11-08 用户四点定稿）**：宿主可用 `host.name/horse/race`
- *     三个同步回调注入译名（港译→自译）、马匹页、比赛页（协议见 docs/DESIGN.md §10「宿主联动」）；
+ *   · **宿主联动 + 前走列（v2.6.0，2026-11-08 用户四点定稿）**：宿主可用 `host.name/horse/race/last`
+ *     四个同步回调注入译名（港译→自译）、马匹页、比赛页、前走整段（协议见 docs/DESIGN.md §10「宿主联动」）；
  *     译名与日文名同一行写作 `日文名/中文名`，**自译前置 `*`**，并在表下补一行 * 号说明。
- *     tier2（≥1500）在练马师后新增「前走」= 比赛名 · 人气 · 着顺（人气由 collect-recent-pop 从
- *     JBIS 馬頁競走成績回填，出馬表本身不含人气）。
+ *     tier2（≥1500）在练马师后新增「前走」= 比赛名 · 人气 · 着顺；「间隔」（中N周/连闘）是它前面一列。
+ *     **前走数据源优先级（2026-12-05 用户定稿）= 宿主 `host.last` > 组件自带**：
+ *     兄弟站（云迹/絆）前走统一用自家逐场记录注入（赛名/着顺/人气/netkeiba 结果页），
+ *     组件自带的 `collect-recent-pop`（JBIS 馬頁競走成績）只作其它宿主/未注入时的兜底。
  *   · 色带只在**确有枠番**时着色：无枠番（海外/未確定）退化为普通居中的馬番文本（不刷灰底，
  *     灰底会让整列像一堆坏掉的占位块——v2.4.0 的实测问题）；連馬番都没有时显示极淡的「–」。
  *   · 窄容器（<720px，MB）= 逐场卡片：一场一块（场次/北京时刻做条头，比赛名+赛道
@@ -87,7 +89,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "2.8.2";
+  var VERSION = "2.11.0";
   var WIDE_MIN = 720;   /* 容器宽 ≥ 此值走十列密表，否则走逐场卡片 */
 
   /* ---------- 工具 ---------- */
@@ -434,6 +436,8 @@
       ".rc-emb-last .rn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;",
       "color:var(--re-body)}",
       ".rc-emb-last .pp,.rc-emb-last .rk{flex:none;white-space:nowrap}",
+      /* 出赛间隔（2026-12-05 二次定稿）：独立列「间隔」，居中单段，`中2周`/`连闘` */
+      ".rc-emb-iv{font-size:calc(11.5px * var(--re-k,1));color:var(--re-muted);white-space:nowrap}",
       ".rc-emb-last .rk{font-weight:600;color:var(--re-body)}",
       ".rc-emb-last.na{color:var(--re-muted);opacity:.7}",
       /* * 号脚注：只在确有自译名时出现（没有译名就整行不摆） */
@@ -567,23 +571,51 @@
   /* 前走 = 比赛名 · 人气 · 着顺（人气来自 collect-recent-pop，缺则只显示其余两段）
    * 2026-11-08 定稿：`２歳 未勝利 11人气 8着 ↗` —— 三段用空格分开、日文「人気」译成「人气」，
    * ↗ 从「比赛名后」挪到**整段末尾**（原来夹在名字与人气之间，把三段数字切断了）。
-   * 做法：a 包住整段、自己做 flex，`.rc-emb-rj::after` 的箭头自然落在最后。 */
+   * 做法：a 包住整段、自己做 flex，`.rc-emb-rj::after` 的箭头自然落在最后。
+   * 2026-12-05（用户定稿）：**数据源优先级 = 宿主 host.last > 组件自带的 lastRace/lastPop/lastRank**。
+   *   兄弟站（云迹/絆）的前走一律用自家逐场记录注入（赛名/着顺/人气/出赛间隔/netkeiba 结果页），
+   *   因为着顺与人气都是已完赛的定值、自家库里就有；组件自带的 JBIS 人气缓存要另抓马页、易停更。
+   *   宿主没注入或返回空 → 逐字段回落，行为与改造前完全一致。
+   *   顺带修：非数字着顺（中止/取消/除外/失格）不再拼「着」。 */
+  /* 宿主注入的前走整段（赛名/着顺/人气/间隔）：**一行只调一次**，「间隔」与「前走」两列共用同一份；
+     键不存在才调，null 也缓存（避免重复回调）。 */
+  function hostLast(r) {
+    if (!("_ext" in r)) r._ext = hostCall("last", r);
+    return r._ext || {};
+  }
+
   function lastRunHTML(r) {
-    if (!r.lastRace && r.lastRank == null) {
+    var ext = hostLast(r);
+    var raceName = ext.raceName != null ? ext.raceName : r.lastRace;
+    var rank = ext.rank != null ? ext.rank : r.lastRank;
+    var pop = ext.pop != null ? ext.pop : r.lastPop;
+    var href = ext.url != null && ext.url !== ""
+      ? String(ext.url)
+      : (r.lastRaceKey ? "https://www.jbis.or.jp/race/result/" + String(r.lastRaceKey) + "/" : null);
+    if (!raceName && rank == null) {
       return '<span class="rc-emb-last na">新馬</span>';
     }
-    var name = cleanRaceName(r.lastRace) || "–";
-    var href = r.lastRaceKey ? "https://www.jbis.or.jp/race/result/" + String(r.lastRaceKey) + "/" : null;
+    var name = cleanRaceName(raceName) || "–";
+    var rankTxt = rank == null ? null
+      : (/^\d+$/.test(String(rank)) ? String(rank) + "着" : String(rank));
     var inner =
-      '<span class="rn" title="' + esc(r.lastRace || "") + '">' + esc(name) + "</span>" +
-      (r.lastPop != null ? '<span class="pp">' + esc(r.lastPop) + "人气</span>" : "") +
-      (r.lastRank != null ? '<span class="rk">' + esc(r.lastRank) + "着</span>" : "");
+      '<span class="rn" title="' + esc(raceName || "") + '">' + esc(name) + "</span>" +
+      (pop != null ? '<span class="pp">' + esc(pop) + "人气</span>" : "") +
+      (rankTxt != null ? '<span class="rk">' + esc(rankTxt) + "</span>" : "");
     return '<span class="rc-emb-last">' +
       (href
         ? '<a class="rc-emb-rj" href="' + esc(href) + '" target="_blank" rel="noopener" title="' +
-          esc(r.lastRace || "") + '">' + inner + "</a>"
+          esc(raceName || "") + '">' + inner + "</a>"
         : inner) +
       "</span>";
+  }
+
+  /* 间隔列（2026-12-05 二次定稿）：宿主已格式化成「中2周 / 连闘」，组件只排版；
+     没注入（其它宿主 / 新馬）→ 与其它列一致显示极淡的「—」。 */
+  function intervalHTML(r) {
+    var iv = hostLast(r).interval;
+    if (iv == null || iv === "") return '<span class="rc-emb-iv na">—</span>';
+    return '<span class="rc-emb-iv">' + esc(String(iv)) + "</span>";
   }
 
   /* 马号：色 = 枠番（JRA 官方 8 色）、字 = 馬番（对齐分享卡 dense 定稿 A：一块只留一个数字）。
@@ -674,30 +706,32 @@
     [ /* tier 1（≥1180）：补「前走」（2026-11-13 定稿：前走是 tier 1 才加的列） */
       { k: "time", label: "北京时间", cls: "c v", w: 7 },
       { k: "no",   label: "场次",     cls: "c v", w: 7 },
-      { k: "rn",   label: "比赛",     cls: "v",   w: 22 },
+{ k: "rn",   label: "比赛",     cls: "v",   w: 13.5 },
       { k: "ds",   label: "赛道",     cls: "c v", w: 6 },
       { k: "wk",   label: "马号",     cls: "c",   w: 4.5 },
       { k: "sk",   label: "彩衣",     cls: "c v",   w: 4.5 },
-      { k: "hn",   label: "马名",     cls: "",    w: 16.5 },
+      { k: "hn",   label: "马名",     cls: "",    w: 15 },
       { k: "sa",   label: "性龄",     cls: "c",   w: 5.5 },
       { k: "wt",   label: "负重",     cls: "c",   w: 5.5 },
-      { k: "jk",   label: "骑手",     cls: "",    w: 8.5 },
-      { k: "last", label: "前走",     cls: "",    w: 13 },
+{ k: "jk",   label: "骑手",     cls: "",    w: 7 },
+      { k: "iv",   label: "间隔",     cls: "c",   w: 6.5 },
+{ k: "last", label: "前走",     cls: "",    w: 18 },
     ],
         [ /* tier 2（≥1500）：再补「母父」+「調教師」，列序 …騎手→母父→調教師→前走 */
       { k: "time", label: "北京时间", cls: "c v", w: 6.5 },
       { k: "no",   label: "场次",     cls: "c v", w: 6.5 },
-      { k: "rn",   label: "比赛",     cls: "v",   w: 16 },
+{ k: "rn",   label: "比赛",     cls: "v",   w: 8 },
       { k: "ds",   label: "赛道",     cls: "c v", w: 5.5 },
       { k: "wk",   label: "马号",     cls: "c",   w: 3 },
       { k: "sk",   label: "彩衣",     cls: "c v", w: 3.5 },
-      { k: "hn",   label: "马名",     cls: "",    w: 12.5 },
+      { k: "hn",   label: "马名",     cls: "",    w: 11 },
       { k: "sa",   label: "性龄",     cls: "c",   w: 4.5 },
       { k: "wt",   label: "负重",     cls: "c",   w: 4.5 },
-      { k: "jk",   label: "骑手",     cls: "",    w: 6.5 },
+{ k: "jk",   label: "骑手",     cls: "",    w: 5.5 },
       { k: "bms",  label: "母父",     cls: "",    w: 9.5 },
       { k: "tr",   label: "练马师",   cls: "",    w: 8.5 },
-      { k: "last", label: "前走",     cls: "",    w: 13 },
+      { k: "iv",   label: "间隔",     cls: "c",   w: 6.5 },
+{ k: "last", label: "前走",     cls: "",    w: 17 },
     ],
   ];
   /* 容器宽 → 档位（与字号档同步，见 widthMeta()） */
@@ -714,12 +748,13 @@
 
   /* 行集 → 连续 tbody 行（斑马按逐马行全局奇偶；parity 跨日累加，换日处不断色） */
   function tableBody(rowsId, cols, base) {
-    var hasBms = false, hasTr = false, hasSk = false, hasLast = false;
+    var hasBms = false, hasTr = false, hasSk = false, hasLast = false, hasIv = false;
     cols.forEach(function (c) {
       if (c.k === "bms") hasBms = true;
       if (c.k === "tr") hasTr = true;
       if (c.k === "sk") hasSk = true;
       if (c.k === "last") hasLast = true;
+      if (c.k === "iv") hasIv = true;
     });
     var html = "", parity = 0;
     groupByDate(rowsId).forEach(function (day) {
@@ -777,6 +812,7 @@
               esc(bms || "—") + "</span></td>" : "") +
             (hasTr ? '<td class="' + (z ? "z" : "") + '"><span class="rc-emb-tr" title="' + esc(tr) + '">' +
               esc(tr || "—") + "</span></td>" : "") +
+            (hasIv ? '<td class="c' + z + '">' + intervalHTML(r) + "</td>" : "") +
             (hasLast ? '<td class="' + (z ? "z" : "") + '">' + lastRunHTML(r) + "</td>" : "") +
             "</tr>";
         });
