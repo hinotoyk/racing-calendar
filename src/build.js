@@ -141,6 +141,17 @@ function resultsOf(date) {
 // 单条出馬 → 扁平行（页面表格与 Excel 共用）
 // 时区：canonical race.card/v2 带 startTimeTz/startTimeInstant；JBIS 旧卡片无该字段，
 //       按 JST（+09:00）缺省补齐 —— 两口径（展示/场地）对 JBIS 一致。
+// SL 赛道段（racecard URL 的第二段）：优先从采集时的真实 URL 里切
+// （.../racecards/{date}/{course}/racecard/...），与源站口径完全一致；
+// 兜底 doc.track——但部分源存的是课程代码（NMK/STH/CAR 大写三字码），不能直接用；
+// 都取不到才退回 `x`（末段假 slug 实测可用，赛道段不行）。
+function slCourseOf(doc) {
+  const m = String(doc.sourceUrl ?? "").match(/\/racecards\/\d{4}-\d{2}-\d{2}\/([^/]+)\/racecard\//);
+  if (m) return m[1];
+  const t = String(doc.track ?? "");
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t) ? t : "x";
+}
+
 function rowOf(doc, race, r) {
   const [y, m, d] = doc.date.split("-");
   const country = doc.country ?? (doc.scope === "central" || doc.scope === "local" ? "JPN" : null);
@@ -193,14 +204,16 @@ function rowOf(doc, race, r) {
     raceKey: race.raceKey,
     // netkeiba 比赛页跳转用：卡片采集期锚定（docs/DESIGN.md §11.1），老卡片由结果包补
     nkRaceId: race.nkRaceId ?? null,
-    // 比赛页链接：RP = Sporting Life racecard（raceKey 即 race id，假 slug 可用）；
+    // 比赛页链接：RP = Sporting Life racecard（raceKey 即 race id；末段 slug 可任意，实测 `x` 可用）。
+    //   **赛道段必须真实 slug**（doc.track，如 happy-valley / woodbine）——写成 `x` 会兜回当日
+    //   racecards 列表而不跳到具体场次；与 sl-result.mjs 的 /results/{date}/{slug}/{id}/x 同一口径。
     // TJK = 当日城市节目页 + 场次锚点（#raceId）；
     // JBIS = 比赛详情页（raceKey 即 URL 路径 20261101/108/01，比日历页直达）——
     //   **仅在日本场次还没有 netkeiba race_id 时作兜底**：有 id 的会在下面「结果合并后」统一改成 netkeiba 页；
     // RA = Form/Acceptances 页 <a name="RaceN"> 锚点；NZ = Meeting-Overview <li id="raceN"> 锚点
     raceUrl:
       sourceOf(doc) === "racingpost" && /^\d+$/.test(String(race.raceKey))
-        ? `https://www.sportinglife.com/racing/racecards/${doc.date}/x/racecard/${race.raceKey}/x`
+        ? `https://www.sportinglife.com/racing/racecards/${doc.date}/${slCourseOf(doc)}/racecard/${race.raceKey}/x`
         : sourceOf(doc) === "tjk" && doc.sourceUrl && /^\d+$/.test(String(race.raceKey))
           ? `${doc.sourceUrl}#${race.raceKey}`
           : String(race.raceKey ?? "").match(/^\d{8}\/\w+\/\d{2}$/)
