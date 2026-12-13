@@ -44,6 +44,10 @@
  *     组件自带的 `collect-recent-pop`（JBIS 馬頁競走成績）只作其它宿主/未注入时的兜底。
  *   · 色带只在**确有枠番**时着色：无枠番（海外/未確定）退化为普通居中的馬番文本（不刷灰底，
  *     灰底会让整列像一堆坏掉的占位块——v2.4.0 的实测问题）；連馬番都没有时显示极淡的「–」。
+ *   · **比赛名列换行（v2.12.0，2026-12-13 用户定稿）**：固定列宽下长赛事名原来被省略号截断
+ *     （`松江ジュピターフィリーズ（1勝クラ…`），完整名字只在 title 里 → 改为换行显示，
+ *     行高随名字长起来，级别徽章仍 flex:none 恒在右侧；列宽百分比不动（不与别列抢宽）。
+ *     卡片态（窄容器）保持单行省略：那是横向长条，名字与赛道挤同一行。
  *   · 窄容器（<720px，MB）= 逐场卡片：一场一块（场次/北京时刻做条头，比赛名+赛道
  *     一行，产驹两行：马号 + 彩衣 + 馬名 + 性齢 / 騎手 + 斤量 + 母父），单列竖排。
  *   ★ 为什么不用「收列」而用「换形态」：十列压进 390px 只能靠横滑或砍列，两者都难读；
@@ -89,7 +93,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "2.11.0";
+  var VERSION = "2.12.0";
   var WIDE_MIN = 720;   /* 容器宽 ≥ 此值走十列密表，否则走逐场卡片 */
 
   /* ---------- 工具 ---------- */
@@ -399,10 +403,14 @@
       ".rc-emb-no .v{text-align:right}",
       ".rc-emb-no .n{text-align:right;min-width:3.2ch;font-size:calc(11px * var(--re-k,1));",
       "color:var(--re-muted);letter-spacing:0}",
-      /* 比赛名 + 级别徽章（名字可省略，徽章永不挤出/压掉） */
+      /* 比赛名 + 级别徽章（名字可换行，徽章永不挤出/压掉）
+       * 2026-12-13 用户定稿：固定列宽下长赛事名原来是省略号截断（「松江ジュピターフィリーズ（1勝クラ…」），
+       * 一场比赛的信息不该藏在 title 里 → 改为**换行**（CJK 默认可在任意字间断行，无需 break-word 兜底；
+       * 列宽仍由 colgroup 的百分比决定，行高随名字长起来，徽章垂直居中）。
+       * 逐场卡片（.rc-emb-rcname）不同：那是一条横向长条，名字和赛道抢同一行，仍保持单行省略。 */
       ".rc-emb-rname{display:flex;align-items:center;gap:5px;min-width:0;",
-      "font-size:calc(13px * var(--re-k,1));font-weight:600;white-space:nowrap}",
-      ".rc-emb-rn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      "font-size:calc(13px * var(--re-k,1));font-weight:600;white-space:normal;line-height:1.3}",
+      ".rc-emb-rn{min-width:0;white-space:normal;overflow-wrap:anywhere}",
       ".rc-emb-g{display:inline-block;flex:none;padding:1px 4px;border-radius:3px;",
       "font-size:calc(9.5px * var(--re-k,1));font-weight:700;line-height:1.5;color:#fff}",
       /* 赛道（芝/ダ/障 + 距离） */
