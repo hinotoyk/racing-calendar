@@ -1,13 +1,14 @@
 /*!
- * friend-links.js — 「站群导航」四站互跳小组件（单一方案，四站共用同一文件）
+ * friend-links.js — 「站群导航」五站互跳小组件（单一方案，五站共用同一文件）
  *
  * 覆盖站点（SITES 注册表）：
  *   yunji = 云迹 · 云崽档案  https://www.yunji.xyz/
  *   kzn   = 絆 · 高情厚意档案 https://hinotoyk.github.io/kzn-web/dist/
  *   jbis  = JBIS LS Rank榜（種牡馬ランキング） https://hinotoyk.github.io/jbis-sire-rank-history/
  *   rc    = Racing Calendar（出走表） https://hinotoyk.github.io/racing-calendar/
+ *   maming = 马名通译（全球赛马中文名典） https://hinotoyk.github.io/maming-tongyi/
  *
- * ★ 增删站点 / 改文案 / 改 URL：四站同名文件必须同步修改
+ * ★ 增删站点 / 改文案 / 改 URL：各站同名文件必须同步修改（现五站）
  *   （yunji-web front/public/ 、kzn-web front/public/ 、jbis-sire-rank-history site/ 、
  *   racing-calendar site/），方案说明见各仓库 docs/友情跳转方案.md。
  *
@@ -54,6 +55,12 @@
       name: "Racing Calendar", sub: "",
       url: "https://hinotoyk.github.io/racing-calendar/",
       desc: "一键生成出马表"
+    },
+    {
+      id: "maming-tongyi", logo: "译", color: "#0aa7a0",
+      name: "马名通译", sub: "",
+      url: "https://hinotoyk.github.io/maming-tongyi/",
+      desc: "全球赛马中文名典"
     }
   ];
 
