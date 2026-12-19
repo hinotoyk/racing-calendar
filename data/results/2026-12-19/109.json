@@ -1,0 +1,1294 @@
+{
+  "schema": "jbis.race.result/v1",
+  "date": "2026-12-19",
+  "track": "109",
+  "venue": "阪神",
+  "scope": "central",
+  "source": "netkeiba",
+  "updatedAt": "2026-12-19T03:01:22.655Z",
+  "races": [
+    {
+      "no": 1,
+      "raceKey": "20261219/109/01",
+      "nkRaceId": "202609050501",
+      "idVia": "card",
+      "status": "result",
+      "heads": 16,
+      "resultHeads": 16,
+      "joined": 16,
+      "linked": 16,
+      "byNumHit": 16,
+      "byNameHit": 0,
+      "shutubaNames": 32,
+      "startTime": "09:55",
+      "sourceUrl": "https://race.netkeiba.com/race/result.html?race_id=202609050501&rf=race_list",
+      "template": "All_Result_Table",
+      "completeness": {
+        "heads": 16,
+        "rows": 16,
+        "numeric": 16,
+        "abnormal": 0,
+        "maxRank": 16,
+        "missingRanks": [],
+        "popCovered": 16,
+        "popTotal": 16,
+        "popRatio": 1,
+        "finishRatio": 1
+      },
+      "runners": [
+        {
+          "num": 1,
+          "frame": 1,
+          "horse": {
+            "id": "0001390961",
+            "name": "レイティス",
+            "nkId": "2024100466"
+          },
+          "finish": 4,
+          "abnormal": null,
+          "time": "1:27.1",
+          "margin": "3.1/2",
+          "passing": null,
+          "last3f": 38.6,
+          "pop": 2,
+          "winOdds": 4.3,
+          "bodyWeight": 472,
+          "bodyDelta": 4
+        },
+        {
+          "num": 2,
+          "frame": 1,
+          "horse": {
+            "id": "0001395992",
+            "name": "テンカ",
+            "nkId": "2024102367"
+          },
+          "finish": 16,
+          "abnormal": null,
+          "time": "1:29.5",
+          "margin": "1.1/4",
+          "passing": null,
+          "last3f": 40.6,
+          "pop": 14,
+          "winOdds": 339.8,
+          "bodyWeight": 444,
+          "bodyDelta": 0
+        },
+        {
+          "num": 3,
+          "frame": 2,
+          "horse": {
+            "id": "0001395562",
+            "name": "キングゴールド",
+            "nkId": "2024104619"
+          },
+          "finish": 15,
+          "abnormal": null,
+          "time": "1:29.3",
+          "margin": "1",
+          "passing": null,
+          "last3f": 40,
+          "pop": 16,
+          "winOdds": 664.6,
+          "bodyWeight": 444,
+          "bodyDelta": -4
+        },
+        {
+          "num": 4,
+          "frame": 2,
+          "horse": {
+            "id": "0001392676",
+            "name": "ムーンパッセ",
+            "nkId": "2024100726"
+          },
+          "finish": 2,
+          "abnormal": null,
+          "time": "1:25.2",
+          "margin": "1.3/4",
+          "passing": null,
+          "last3f": 37,
+          "pop": 1,
+          "winOdds": 1.9,
+          "bodyWeight": 502,
+          "bodyDelta": -6
+        },
+        {
+          "num": 5,
+          "frame": 3,
+          "horse": {
+            "id": "0001393703",
+            "name": "スティルラブハー",
+            "nkId": "2024106517"
+          },
+          "finish": 5,
+          "abnormal": null,
+          "time": "1:27.2",
+          "margin": "3/4",
+          "passing": null,
+          "last3f": 39.6,
+          "pop": 7,
+          "winOdds": 27.7,
+          "bodyWeight": 500,
+          "bodyDelta": 2
+        },
+        {
+          "num": 6,
+          "frame": 3,
+          "horse": {
+            "id": "0001394734",
+            "name": "インユアスカイ",
+            "nkId": "2024103353"
+          },
+          "finish": 13,
+          "abnormal": null,
+          "time": "1:29.0",
+          "margin": "3.1/2",
+          "passing": null,
+          "last3f": 41.1,
+          "pop": 5,
+          "winOdds": 14.4,
+          "bodyWeight": 518,
+          "bodyDelta": 2
+        },
+        {
+          "num": 7,
+          "frame": 4,
+          "horse": {
+            "id": "0001392805",
+            "name": "カルネアデス",
+            "nkId": "2024103847"
+          },
+          "finish": 6,
+          "abnormal": null,
+          "time": "1:27.3",
+          "margin": "クビ",
+          "passing": null,
+          "last3f": 38.2,
+          "pop": 8,
+          "winOdds": 71.5,
+          "bodyWeight": 454,
+          "bodyDelta": -2
+        },
+        {
+          "num": 8,
+          "frame": 4,
+          "horse": {
+            "id": "0001387525",
+            "name": "エルタワー",
+            "nkId": "2024100036"
+          },
+          "finish": 11,
+          "abnormal": null,
+          "time": "1:28.2",
+          "margin": "1",
+          "passing": null,
+          "last3f": 38.7,
+          "pop": 15,
+          "winOdds": 350.8,
+          "bodyWeight": 508,
+          "bodyDelta": -6
+        },
+        {
+          "num": 9,
+          "frame": 5,
+          "horse": {
+            "id": "0001391616",
+            "name": "ダイシンレジウス",
+            "nkId": "2024102999"
+          },
+          "finish": 12,
+          "abnormal": null,
+          "time": "1:28.4",
+          "margin": "1.1/2",
+          "passing": null,
+          "last3f": 40.3,
+          "pop": 10,
+          "winOdds": 103.4,
+          "bodyWeight": 482,
+          "bodyDelta": 4
+        },
+        {
+          "num": 10,
+          "frame": 5,
+          "horse": {
+            "id": "0001387910",
+            "name": "ルクシエル",
+            "nkId": "2024107227"
+          },
+          "finish": 9,
+          "abnormal": null,
+          "time": "1:27.7",
+          "margin": "1.3/4",
+          "passing": null,
+          "last3f": 39.3,
+          "pop": 9,
+          "winOdds": 92.5,
+          "bodyWeight": 488,
+          "bodyDelta": 10
+        },
+        {
+          "num": 11,
+          "frame": 6,
+          "horse": {
+            "id": "0001392940",
+            "name": "ルクスラモン",
+            "nkId": "2024101298"
+          },
+          "finish": 14,
+          "abnormal": null,
+          "time": "1:29.1",
+          "margin": "1/2",
+          "passing": null,
+          "last3f": 39.2,
+          "pop": 13,
+          "winOdds": 273,
+          "bodyWeight": 444,
+          "bodyDelta": 14
+        },
+        {
+          "num": 12,
+          "frame": 6,
+          "horse": {
+            "id": "0001396442",
+            "name": "テーオーダーウィン",
+            "nkId": "2024106296"
+          },
+          "finish": 1,
+          "abnormal": null,
+          "time": "1:24.9",
+          "margin": null,
+          "passing": null,
+          "last3f": 36.9,
+          "pop": 3,
+          "winOdds": 5,
+          "bodyWeight": 500,
+          "bodyDelta": 10
+        },
+        {
+          "num": 13,
+          "frame": 7,
+          "horse": {
+            "id": "0001393320",
+            "name": "ノーブルヴィジョン",
+            "nkId": "2024100356"
+          },
+          "finish": 7,
+          "abnormal": null,
+          "time": "1:27.4",
+          "margin": "1/2",
+          "passing": null,
+          "last3f": 39.7,
+          "pop": 12,
+          "winOdds": 135,
+          "bodyWeight": 464,
+          "bodyDelta": -6
+        },
+        {
+          "num": 14,
+          "frame": 7,
+          "horse": {
+            "id": "0001387229",
+            "name": "ヴィルダースヴィル",
+            "nkId": "2024106421"
+          },
+          "finish": 3,
+          "abnormal": null,
+          "time": "1:26.5",
+          "margin": "8",
+          "passing": null,
+          "last3f": 38.7,
+          "pop": 6,
+          "winOdds": 27.5,
+          "bodyWeight": 510,
+          "bodyDelta": 8
+        },
+        {
+          "num": 15,
+          "frame": 8,
+          "horse": {
+            "id": "0001387208",
+            "name": "ユウスカイ",
+            "nkId": "2024105210"
+          },
+          "finish": 8,
+          "abnormal": null,
+          "time": "1:27.4",
+          "margin": "クビ",
+          "passing": null,
+          "last3f": 38.7,
+          "pop": 11,
+          "winOdds": 122.4,
+          "bodyWeight": 476,
+          "bodyDelta": 12
+        },
+        {
+          "num": 16,
+          "frame": 8,
+          "horse": {
+            "id": "0001394481",
+            "name": "フィオッコローザ",
+            "nkId": "2024106586"
+          },
+          "finish": 10,
+          "abnormal": null,
+          "time": "1:28.0",
+          "margin": "1.3/4",
+          "passing": null,
+          "last3f": 40.2,
+          "pop": 4,
+          "winOdds": 8.9,
+          "bodyWeight": 460,
+          "bodyDelta": -12
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "raceKey": "20261219/109/02",
+      "nkRaceId": "202609050502",
+      "idVia": "card",
+      "status": "result",
+      "heads": 16,
+      "resultHeads": 16,
+      "joined": 16,
+      "linked": 16,
+      "byNumHit": 16,
+      "byNameHit": 0,
+      "shutubaNames": 32,
+      "startTime": "10:25",
+      "sourceUrl": "https://race.netkeiba.com/race/result.html?race_id=202609050502&rf=race_list",
+      "template": "All_Result_Table",
+      "completeness": {
+        "heads": 16,
+        "rows": 16,
+        "numeric": 16,
+        "abnormal": 0,
+        "maxRank": 16,
+        "missingRanks": [],
+        "popCovered": 16,
+        "popTotal": 16,
+        "popRatio": 1,
+        "finishRatio": 1
+      },
+      "runners": [
+        {
+          "num": 1,
+          "frame": 1,
+          "horse": {
+            "id": "0001390096",
+            "name": "ワンダープレマ",
+            "nkId": "2024102541"
+          },
+          "finish": 13,
+          "abnormal": null,
+          "time": "1:10.6",
+          "margin": "ハナ",
+          "passing": null,
+          "last3f": 34.7,
+          "pop": 15,
+          "winOdds": 139,
+          "bodyWeight": 436,
+          "bodyDelta": -4
+        },
+        {
+          "num": 2,
+          "frame": 1,
+          "horse": {
+            "id": "0001442481",
+            "name": "オーシンヒマワリ(USA)",
+            "nkId": "2024108302"
+          },
+          "finish": 6,
+          "abnormal": null,
+          "time": "1:10.3",
+          "margin": "1.1/2",
+          "passing": null,
+          "last3f": 34.7,
+          "pop": 14,
+          "winOdds": 96.6,
+          "bodyWeight": 468,
+          "bodyDelta": -2
+        },
+        {
+          "num": 3,
+          "frame": 2,
+          "horse": {
+            "id": "0001393401",
+            "name": "マッセート",
+            "nkId": "2024102172"
+          },
+          "finish": 2,
+          "abnormal": null,
+          "time": "1:09.9",
+          "margin": "1/2",
+          "passing": null,
+          "last3f": 34.6,
+          "pop": 7,
+          "winOdds": 13.3,
+          "bodyWeight": 464,
+          "bodyDelta": 4
+        },
+        {
+          "num": 4,
+          "frame": 2,
+          "horse": {
+            "id": "0001429811",
+            "name": "インワンズブラッド(GB)",
+            "nkId": "2024108191"
+          },
+          "finish": 5,
+          "abnormal": null,
+          "time": "1:10.1",
+          "margin": "1",
+          "passing": null,
+          "last3f": 34.4,
+          "pop": 6,
+          "winOdds": 12.8,
+          "bodyWeight": 430,
+          "bodyDelta": 4
+        },
+        {
+          "num": 5,
+          "frame": 3,
+          "horse": {
+            "id": "0001390827",
+            "name": "ジョワイエトワール",
+            "nkId": "2024103241"
+          },
+          "finish": 3,
+          "abnormal": null,
+          "time": "1:09.9",
+          "margin": "アタマ",
+          "passing": null,
+          "last3f": 35.1,
+          "pop": 13,
+          "winOdds": 71.8,
+          "bodyWeight": 440,
+          "bodyDelta": -6
+        },
+        {
+          "num": 6,
+          "frame": 3,
+          "horse": {
+            "id": "0001393076",
+            "name": "ジャストワナフライ",
+            "nkId": "2024105886"
+          },
+          "finish": 9,
+          "abnormal": null,
+          "time": "1:10.4",
+          "margin": "クビ",
+          "passing": null,
+          "last3f": 35,
+          "pop": 5,
+          "winOdds": 11.4,
+          "bodyWeight": 460,
+          "bodyDelta": 4
+        },
+        {
+          "num": 7,
+          "frame": 4,
+          "horse": {
+            "id": "0001391219",
+            "name": "ヴァシロピタ",
+            "nkId": "2024104682"
+          },
+          "finish": 15,
+          "abnormal": null,
+          "time": "1:11.0",
+          "margin": "1.3/4",
+          "passing": null,
+          "last3f": 35.2,
+          "pop": 16,
+          "winOdds": 305.2,
+          "bodyWeight": 450,
+          "bodyDelta": -2
+        },
+        {
+          "num": 8,
+          "frame": 4,
+          "horse": {
+            "id": "0001394430",
+            "name": "リボンロゼッタ",
+            "nkId": "2024101153"
+          },
+          "finish": 4,
+          "abnormal": null,
+          "time": "1:09.9",
+          "margin": "クビ",
+          "passing": null,
+          "last3f": 34.7,
+          "pop": 3,
+          "winOdds": 5.4,
+          "bodyWeight": 450,
+          "bodyDelta": 2
+        },
+        {
+          "num": 9,
+          "frame": 5,
+          "horse": {
+            "id": "0001387257",
+            "name": "ヴィシュヌ",
+            "nkId": "2024100623"
+          },
+          "finish": 14,
+          "abnormal": null,
+          "time": "1:10.7",
+          "margin": "1/2",
+          "passing": null,
+          "last3f": 35.2,
+          "pop": 4,
+          "winOdds": 5.9,
+          "bodyWeight": 424,
+          "bodyDelta": 8
+        },
+        {
+          "num": 10,
+          "frame": 5,
+          "horse": {
+            "id": "0001392360",
+            "name": "ロンリーマン",
+            "nkId": "2024102958"
+          },
+          "finish": 12,
+          "abnormal": null,
+          "time": "1:10.6",
+          "margin": "クビ",
+          "passing": null,
+          "last3f": 34.6,
+          "pop": 9,
+          "winOdds": 24,
+          "bodyWeight": 434,
+          "bodyDelta": 0
+        },
+        {
+          "num": 11,
+          "frame": 6,
+          "horse": {
+            "id": "0001396495",
+            "name": "ヴィヴィアンリーチ",
+            "nkId": "2024101989"
+          },
+          "finish": 8,
+          "abnormal": null,
+          "time": "1:10.3",
+          "margin": "ハナ",
+          "passing": null,
+          "last3f": 34,
+          "pop": 12,
+          "winOdds": 56.9,
+          "bodyWeight": 426,
+          "bodyDelta": -4
+        },
+        {
+          "num": 12,
+          "frame": 6,
+          "horse": {
+            "id": "0001388257",
+            "name": "プラナベルデ",
+            "nkId": "2024102868"
+          },
+          "finish": 11,
+          "abnormal": null,
+          "time": "1:10.5",
+          "margin": "クビ",
+          "passing": null,
+          "last3f": 35.4,
+          "pop": 11,
+          "winOdds": 54.8,
+          "bodyWeight": 474,
+          "bodyDelta": 0
+        },
+        {
+          "num": 13,
+          "frame": 7,
+          "horse": {
+            "id": "0001388305",
+            "name": "フライウィズユー",
+            "nkId": "2024105142"
+          },
+          "finish": 10,
+          "abnormal": null,
+          "time": "1:10.5",
+          "margin": "1/2",
+          "passing": null,
+          "last3f": 35,
+          "pop": 1,
+          "winOdds": 3.8,
+          "bodyWeight": 456,
+          "bodyDelta": 0
+        },
+        {
+          "num": 14,
+          "frame": 7,
+          "horse": {
+            "id": "0001395223",
+            "name": "アレオクール",
+            "nkId": "2024106294"
+          },
+          "finish": 7,
+          "abnormal": null,
+          "time": "1:10.3",
+          "margin": "クビ",
+          "passing": null,
+          "last3f": 35,
+          "pop": 2,
+          "winOdds": 5.1,
+          "bodyWeight": 448,
+          "bodyDelta": -6
+        },
+        {
+          "num": 15,
+          "frame": 8,
+          "horse": {
+            "id": "0001390424",
+            "name": "スターオブザイヤー",
+            "nkId": "2024104182"
+          },
+          "finish": 1,
+          "abnormal": null,
+          "time": "1:09.8",
+          "margin": null,
+          "passing": null,
+          "last3f": 34.8,
+          "pop": 8,
+          "winOdds": 13.8,
+          "bodyWeight": 424,
+          "bodyDelta": -4
+        },
+        {
+          "num": 16,
+          "frame": 8,
+          "horse": {
+            "id": "0001387874",
+            "name": "ウインガウェイン",
+            "nkId": "2024104399"
+          },
+          "finish": 16,
+          "abnormal": null,
+          "time": "1:17.4",
+          "margin": "大",
+          "passing": null,
+          "last3f": 35.4,
+          "pop": 10,
+          "winOdds": 48.1,
+          "bodyWeight": 444,
+          "bodyDelta": -2
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "raceKey": "20261219/109/03",
+      "nkRaceId": "202609050503",
+      "idVia": "card",
+      "status": "result",
+      "heads": 15,
+      "resultHeads": 15,
+      "joined": 15,
+      "linked": 15,
+      "byNumHit": 15,
+      "byNameHit": 0,
+      "shutubaNames": 30,
+      "startTime": "10:55",
+      "sourceUrl": "https://race.netkeiba.com/race/result.html?race_id=202609050503&rf=race_list",
+      "template": "All_Result_Table",
+      "completeness": {
+        "heads": 15,
+        "rows": 15,
+        "numeric": 15,
+        "abnormal": 0,
+        "maxRank": 15,
+        "missingRanks": [],
+        "popCovered": 15,
+        "popTotal": 15,
+        "popRatio": 1,
+        "finishRatio": 1
+      },
+      "runners": [
+        {
+          "num": 1,
+          "frame": 1,
+          "horse": {
+            "id": "0001391748",
+            "name": "メイワモットキラリ",
+            "nkId": "2024106174"
+          },
+          "finish": 3,
+          "abnormal": null,
+          "time": "1:55.6",
+          "margin": "7",
+          "passing": null,
+          "last3f": 38.2,
+          "pop": 2,
+          "winOdds": 3.6,
+          "bodyWeight": 486,
+          "bodyDelta": -2
+        },
+        {
+          "num": 2,
+          "frame": 2,
+          "horse": {
+            "id": "0001391493",
+            "name": "スナークゴーギャン",
+            "nkId": "2024100411"
+          },
+          "finish": 13,
+          "abnormal": null,
+          "time": "1:58.0",
+          "margin": "6",
+          "passing": null,
+          "last3f": 39.5,
+          "pop": 11,
+          "winOdds": 106.5,
+          "bodyWeight": 518,
+          "bodyDelta": -4
+        },
+        {
+          "num": 3,
+          "frame": 2,
+          "horse": {
+            "id": "0001387046",
+            "name": "ジェントル",
+            "nkId": "2024103402"
+          },
+          "finish": 14,
+          "abnormal": null,
+          "time": "1:58.1",
+          "margin": "1/2",
+          "passing": null,
+          "last3f": 40.8,
+          "pop": 7,
+          "winOdds": 37.3,
+          "bodyWeight": 508,
+          "bodyDelta": 4
+        },
+        {
+          "num": 4,
+          "frame": 3,
+          "horse": {
+            "id": "0001396971",
+            "name": "キタノライコウ",
+            "nkId": "2024105011"
+          },
+          "finish": 5,
+          "abnormal": null,
+          "time": "1:55.8",
+          "margin": "クビ",
+          "passing": null,
+          "last3f": 38.5,
+          "pop": 3,
+          "winOdds": 5.8,
+          "bodyWeight": 456,
+          "bodyDelta": -4
+        },
+        {
+          "num": 5,
+          "frame": 3,
+          "horse": {
+            "id": "0001388942",
+            "name": "テクノロージア",
+            "nkId": "2024102708"
+          },
+          "finish": 2,
+          "abnormal": null,
+          "time": "1:54.5",
+          "margin": "1.3/4",
+          "passing": null,
+          "last3f": 37.3,
+          "pop": 5,
+          "winOdds": 19.1,
+          "bodyWeight": 506,
+          "bodyDelta": -2
+        },
+        {
+          "num": 6,
+          "frame": 4,
+          "horse": {
+            "id": "0001391012",
+            "name": "カクエイ",
+            "nkId": "2024104443"
+          },
+          "finish": 6,
+          "abnormal": null,
+          "time": "1:56.1",
+          "margin": "1.3/4",
+          "passing": null,
+          "last3f": 38.3,
+          "pop": 12,
+          "winOdds": 158.9,
+          "bodyWeight": 514,
+          "bodyDelta": 0
+        },
+        {
+          "num": 7,
+          "frame": 4,
+          "horse": {
+            "id": "0001396485",
+            "name": "シグナルカード",
+            "nkId": "2024100413"
+          },
+          "finish": 10,
+          "abnormal": null,
+          "time": "1:56.5",
+          "margin": "クビ",
+          "passing": null,
+          "last3f": 38.8,
+          "pop": 13,
+          "winOdds": 176.5,
+          "bodyWeight": 486,
+          "bodyDelta": -6
+        },
+        {
+          "num": 8,
+          "frame": 5,
+          "horse": {
+            "id": "0001394912",
+            "name": "リベロスピリット",
+            "nkId": "2024105854"
+          },
+          "finish": 4,
+          "abnormal": null,
+          "time": "1:55.8",
+          "margin": "1.1/4",
+          "passing": null,
+          "last3f": 38.7,
+          "pop": 4,
+          "winOdds": 7.9,
+          "bodyWeight": 514,
+          "bodyDelta": -2
+        },
+        {
+          "num": 9,
+          "frame": 5,
+          "horse": {
+            "id": "0001394583",
+            "name": "ベヒル",
+            "nkId": "2024105551"
+          },
+          "finish": 12,
+          "abnormal": null,
+          "time": "1:57.0",
+          "margin": "2",
+          "passing": null,
+          "last3f": 39,
+          "pop": 14,
+          "winOdds": 232.8,
+          "bodyWeight": 432,
+          "bodyDelta": -6
+        },
+        {
+          "num": 10,
+          "frame": 6,
+          "horse": {
+            "id": "0001391269",
+            "name": "ローザセレステ",
+            "nkId": "2024102224"
+          },
+          "finish": 15,
+          "abnormal": null,
+          "time": "1:59.0",
+          "margin": "5",
+          "passing": null,
+          "last3f": 40.8,
+          "pop": 8,
+          "winOdds": 38.8,
+          "bodyWeight": 506,
+          "bodyDelta": -4
+        },
+        {
+          "num": 11,
+          "frame": 6,
+          "horse": {
+            "id": "0001396261",
+            "name": "ウィモウェ",
+            "nkId": "2024107201"
+          },
+          "finish": 9,
+          "abnormal": null,
+          "time": "1:56.5",
+          "margin": "1/2",
+          "passing": null,
+          "last3f": 38.4,
+          "pop": 9,
+          "winOdds": 43.3,
+          "bodyWeight": 442,
+          "bodyDelta": -6
+        },
+        {
+          "num": 12,
+          "frame": 7,
+          "horse": {
+            "id": "0001394367",
+            "name": "ダルマパワー",
+            "nkId": "2024106656"
+          },
+          "finish": 8,
+          "abnormal": null,
+          "time": "1:56.4",
+          "margin": "3/4",
+          "passing": null,
+          "last3f": 39.5,
+          "pop": 10,
+          "winOdds": 47,
+          "bodyWeight": 472,
+          "bodyDelta": 0
+        },
+        {
+          "num": 13,
+          "frame": 7,
+          "horse": {
+            "id": "0001392404",
+            "name": "アルギエバ",
+            "nkId": "2024100499"
+          },
+          "finish": 7,
+          "abnormal": null,
+          "time": "1:56.2",
+          "margin": "1/2",
+          "passing": null,
+          "last3f": 39.7,
+          "pop": 6,
+          "winOdds": 19.6,
+          "bodyWeight": 460,
+          "bodyDelta": -4
+        },
+        {
+          "num": 14,
+          "frame": 8,
+          "horse": {
+            "id": "0001396574",
+            "name": "タイセイアレグロ",
+            "nkId": "2024104689"
+          },
+          "finish": 1,
+          "abnormal": null,
+          "time": "1:54.2",
+          "margin": null,
+          "passing": null,
+          "last3f": 37.8,
+          "pop": 1,
+          "winOdds": 2.2,
+          "bodyWeight": 504,
+          "bodyDelta": 4
+        },
+        {
+          "num": 15,
+          "frame": 8,
+          "horse": {
+            "id": "0001387209",
+            "name": "ゴルトシェーン",
+            "nkId": "2024105499"
+          },
+          "finish": 11,
+          "abnormal": null,
+          "time": "1:56.7",
+          "margin": "1",
+          "passing": null,
+          "last3f": 39.1,
+          "pop": 15,
+          "winOdds": 344.4,
+          "bodyWeight": 488,
+          "bodyDelta": -2
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "raceKey": "20261219/109/04",
+      "nkRaceId": "202609050504",
+      "idVia": "card",
+      "status": "result",
+      "heads": 14,
+      "resultHeads": 14,
+      "joined": 14,
+      "linked": 14,
+      "byNumHit": 14,
+      "byNameHit": 0,
+      "shutubaNames": 14,
+      "startTime": "11:25",
+      "sourceUrl": "https://race.netkeiba.com/race/result.html?race_id=202609050504&rf=race_list",
+      "template": "All_Result_Table",
+      "completeness": {
+        "heads": 14,
+        "rows": 14,
+        "numeric": 13,
+        "abnormal": 1,
+        "maxRank": 13,
+        "missingRanks": [],
+        "popCovered": 13,
+        "popTotal": 13,
+        "popRatio": 1,
+        "finishRatio": 0.929
+      },
+      "runners": [
+        {
+          "num": 1,
+          "frame": 1,
+          "horse": {
+            "id": "0001333996",
+            "name": "サマーアゲイン",
+            "nkId": "2021104669"
+          },
+          "finish": 10,
+          "abnormal": null,
+          "time": "3:36.4",
+          "margin": "1/2",
+          "passing": null,
+          "last3f": 13.9,
+          "pop": 9,
+          "winOdds": 38.7,
+          "bodyWeight": 516,
+          "bodyDelta": 14
+        },
+        {
+          "num": 2,
+          "frame": 2,
+          "horse": {
+            "id": "0001332938",
+            "name": "アルヴィア",
+            "nkId": "2021106965"
+          },
+          "finish": 11,
+          "abnormal": null,
+          "time": "3:36.6",
+          "margin": "1.1/2",
+          "passing": null,
+          "last3f": 13.9,
+          "pop": 12,
+          "winOdds": 89.9,
+          "bodyWeight": 486,
+          "bodyDelta": 6
+        },
+        {
+          "num": 3,
+          "frame": 3,
+          "horse": {
+            "id": "0001336169",
+            "name": "アルマーザアミール",
+            "nkId": "2021105455"
+          },
+          "finish": 2,
+          "abnormal": null,
+          "time": "3:32.6",
+          "margin": "2.1/2",
+          "passing": null,
+          "last3f": 13.7,
+          "pop": 1,
+          "winOdds": 3,
+          "bodyWeight": 492,
+          "bodyDelta": -4
+        },
+        {
+          "num": 4,
+          "frame": 3,
+          "horse": {
+            "id": "0001339237",
+            "name": "ロードオールライト",
+            "nkId": "2021100148"
+          },
+          "finish": 1,
+          "abnormal": null,
+          "time": "3:32.2",
+          "margin": null,
+          "passing": null,
+          "last3f": 13.6,
+          "pop": 3,
+          "winOdds": 6.3,
+          "bodyWeight": 540,
+          "bodyDelta": 8
+        },
+        {
+          "num": 5,
+          "frame": 4,
+          "horse": {
+            "id": "0001333842",
+            "name": "ビーンスターク",
+            "nkId": "2021103578"
+          },
+          "finish": "中",
+          "abnormal": "中",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "pop": 13,
+          "winOdds": 149.6,
+          "bodyWeight": 472,
+          "bodyDelta": -4
+        },
+        {
+          "num": 6,
+          "frame": 4,
+          "horse": {
+            "id": "0001311187",
+            "name": "コンバスチョン",
+            "nkId": "2019101889"
+          },
+          "finish": 8,
+          "abnormal": null,
+          "time": "3:36.2",
+          "margin": "大",
+          "passing": null,
+          "last3f": 13.9,
+          "pop": 10,
+          "winOdds": 51.9,
+          "bodyWeight": 504,
+          "bodyDelta": 4
+        },
+        {
+          "num": 7,
+          "frame": 5,
+          "horse": {
+            "id": "0001353750",
+            "name": "ゲレル",
+            "nkId": "2022101203"
+          },
+          "finish": 9,
+          "abnormal": null,
+          "time": "3:36.3",
+          "margin": "1/2",
+          "passing": null,
+          "last3f": 13.9,
+          "pop": 7,
+          "winOdds": 12.6,
+          "bodyWeight": 446,
+          "bodyDelta": -6
+        },
+        {
+          "num": 8,
+          "frame": 5,
+          "horse": {
+            "id": "0001333686",
+            "name": "ハーバーライト",
+            "nkId": "2021105477"
+          },
+          "finish": 6,
+          "abnormal": null,
+          "time": "3:34.1",
+          "margin": "1.1/2",
+          "passing": null,
+          "last3f": 13.8,
+          "pop": 4,
+          "winOdds": 7.5,
+          "bodyWeight": 538,
+          "bodyDelta": 2
+        },
+        {
+          "num": 9,
+          "frame": 6,
+          "horse": {
+            "id": "0001355342",
+            "name": "エーオーキング",
+            "nkId": "2022102738"
+          },
+          "finish": 4,
+          "abnormal": null,
+          "time": "3:33.8",
+          "margin": "7",
+          "passing": null,
+          "last3f": 13.7,
+          "pop": 6,
+          "winOdds": 10.8,
+          "bodyWeight": 456,
+          "bodyDelta": 0
+        },
+        {
+          "num": 10,
+          "frame": 6,
+          "horse": {
+            "id": "0001313201",
+            "name": "サルサロッサ",
+            "nkId": "2019103100"
+          },
+          "finish": 13,
+          "abnormal": null,
+          "time": "3:44.1",
+          "margin": "大",
+          "passing": null,
+          "last3f": 14.4,
+          "pop": 14,
+          "winOdds": 157.8,
+          "bodyWeight": 448,
+          "bodyDelta": -14
+        },
+        {
+          "num": 11,
+          "frame": 7,
+          "horse": {
+            "id": "0001306668",
+            "name": "コスモゴレアドール",
+            "nkId": "2019100741"
+          },
+          "finish": 7,
+          "abnormal": null,
+          "time": "3:34.3",
+          "margin": "1.1/4",
+          "passing": null,
+          "last3f": 13.8,
+          "pop": 8,
+          "winOdds": 25.8,
+          "bodyWeight": 450,
+          "bodyDelta": 6
+        },
+        {
+          "num": 12,
+          "frame": 7,
+          "horse": {
+            "id": "0001312953",
+            "name": "ブラックシールド",
+            "nkId": "2019105197"
+          },
+          "finish": 3,
+          "abnormal": null,
+          "time": "3:32.7",
+          "margin": "クビ",
+          "passing": null,
+          "last3f": 13.7,
+          "pop": 5,
+          "winOdds": 9.3,
+          "bodyWeight": 472,
+          "bodyDelta": -4
+        },
+        {
+          "num": 13,
+          "frame": 8,
+          "horse": {
+            "id": "0001306446",
+            "name": "タガノバルコス",
+            "nkId": "2019100549"
+          },
+          "finish": 5,
+          "abnormal": null,
+          "time": "3:33.8",
+          "margin": "クビ",
+          "passing": null,
+          "last3f": 13.7,
+          "pop": 2,
+          "winOdds": 4.2,
+          "bodyWeight": 494,
+          "bodyDelta": 12
+        },
+        {
+          "num": 14,
+          "frame": 8,
+          "horse": {
+            "id": "0001338137",
+            "name": "トーアマリシテン",
+            "nkId": "2021105335"
+          },
+          "finish": 12,
+          "abnormal": null,
+          "time": "3:39.5",
+          "margin": "大",
+          "passing": null,
+          "last3f": 14.1,
+          "pop": 11,
+          "winOdds": 62,
+          "bodyWeight": 450,
+          "bodyDelta": -12
+        }
+      ]
+    }
+  ]
+}
