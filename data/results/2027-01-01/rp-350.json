@@ -1,0 +1,1298 @@
+{
+  "schema": "rp.race.result/v1",
+  "date": "2027-01-01",
+  "track": "rp-350",
+  "trackId": "350",
+  "venue": "Tramore",
+  "country": "Eire",
+  "source": "sportinglife",
+  "updatedAt": "2027-01-01T14:27:58.232Z",
+  "races": [
+    {
+      "no": 1,
+      "raceKey": "955428",
+      "status": "result",
+      "heads": 15,
+      "resultHeads": 18,
+      "joined": 15,
+      "linked": 15,
+      "hasOdds": true,
+      "favouriteCloth": 1,
+      "stage": "WEIGHEDIN",
+      "winningTime": "4m 32.00s",
+      "nonRunners": [
+        {
+          "num": 4,
+          "name": "Gaelic Moon"
+        },
+        {
+          "num": 12,
+          "name": "Well Eliot"
+        },
+        {
+          "num": 18,
+          "name": "Saint Herblaine"
+        }
+      ],
+      "completeness": {
+        "heads": 15,
+        "rows": 15,
+        "numeric": 11,
+        "abnormal": 4,
+        "maxRank": 11,
+        "missingRanks": [],
+        "popCovered": 11,
+        "popTotal": 11,
+        "popRatio": 1,
+        "finishRatio": 0.733
+      },
+      "startTime": "12:02",
+      "sourceUrl": "https://www.sportinglife.com/racing/results/2027-01-01/tramore/955428/x",
+      "runners": [
+        {
+          "num": 1,
+          "frame": null,
+          "horse": {
+            "id": "rp:1207868",
+            "name": "Broadway Ted"
+          },
+          "finish": 3,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 1,
+          "winOdds": "11/10",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": true,
+          "comment": "Soon tracked leader, on terms after 1st, headed and dropped to 3rd before last, no extra run-in"
+        },
+        {
+          "num": 2,
+          "frame": null,
+          "horse": {
+            "id": "rp:1109192",
+            "name": "Thyer"
+          },
+          "finish": 4,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 4,
+          "winOdds": "13/2",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Prominent, 3rd after 4th, not fluent 3 out, 4th 2 out, soon improved to 3rd, dropped to 4th and no impression before last, no extra run-in"
+        },
+        {
+          "num": 3,
+          "frame": null,
+          "horse": {
+            "id": "rp:1246237",
+            "name": "Ballydawley"
+          },
+          "finish": 9,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 11,
+          "winOdds": "150/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Mid-division, progress in 6th after 4th, under pressure and weakened 2 out, tailed off"
+        },
+        {
+          "num": 5,
+          "frame": null,
+          "horse": {
+            "id": "rp:1169168",
+            "name": "Grandioso"
+          },
+          "finish": 5,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 6,
+          "winOdds": "40/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Rear of mid-division, 7th after 4th, headway after 5th, took closer order in 5th after 2 out, no impression on principals and weakened before last"
+        },
+        {
+          "num": 6,
+          "frame": null,
+          "horse": {
+            "id": "rp:1173062",
+            "name": "Legionnaire Forez"
+          },
+          "finish": 2,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 3,
+          "winOdds": "4/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Prominent, in touch after 3rd, 4th after 4th, took closer order in 3rd 2 out, soon 4th after 2 out, stayed on before last where strongly challenged leader, kept on run-in, not match winner closing stages"
+        },
+        {
+          "num": 7,
+          "frame": null,
+          "horse": {
+            "id": "rp:1247351",
+            "name": "Mineola Farloe"
+          },
+          "finish": 8,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 9,
+          "winOdds": "125/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Rear, 13th after 4th, some progress 2 out, one paced after 2 out, tailed off"
+        },
+        {
+          "num": 8,
+          "frame": null,
+          "horse": {
+            "id": "rp:1241621",
+            "name": "Modcon"
+          },
+          "finish": 6,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 14,
+          "winOdds": "200/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Rear of mid-division, 10th after 4th, effort and progress after 2 out, kept on one pace in moderate 6th before last"
+        },
+        {
+          "num": 9,
+          "frame": null,
+          "horse": {
+            "id": "rp:1241127",
+            "name": "Morris From Mayo"
+          },
+          "finish": "中",
+          "abnormal": "中",
+          "abnormalReason": "casualty.reason=PulledUp",
+          "pop": 8,
+          "winOdds": "100/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "In touch, 5th after 4th, lost place before 3 out, weakened before 2 out, pulled up before last"
+        },
+        {
+          "num": 10,
+          "frame": null,
+          "horse": {
+            "id": "rp:1149318",
+            "name": "Prophet's Path"
+          },
+          "finish": "中",
+          "abnormal": "中",
+          "abnormalReason": "casualty.reason=PulledUp",
+          "pop": 9,
+          "winOdds": "125/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Towards rear, 11th after 4th, no impression, weakened before 2 out, pulled up before last"
+        },
+        {
+          "num": 11,
+          "frame": null,
+          "horse": {
+            "id": "rp:1214541",
+            "name": "Way With Words"
+          },
+          "finish": 1,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 2,
+          "winOdds": "11/4",
+          "time": "4m 32.00s",
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Soon led narrowly, joined after 1st, travelled well in lead before last where strongly pressed, kept on best under pressure closing stages"
+        },
+        {
+          "num": 13,
+          "frame": null,
+          "horse": {
+            "id": "rp:1219989",
+            "name": "Lucky Valley"
+          },
+          "finish": 7,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 5,
+          "winOdds": "17/2",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "In touch, dropped to 9th after 4th, no impression on principals in 6th after 2 out, soon under pressure, weakened before last, tailed off"
+        },
+        {
+          "num": 14,
+          "frame": null,
+          "horse": {
+            "id": "rp:1186393",
+            "name": "Nells Princess"
+          },
+          "finish": 11,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 7,
+          "winOdds": "50/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Rear, 14th after 4th, no impression, weakened before 2 out, completely tailed off"
+        },
+        {
+          "num": 15,
+          "frame": null,
+          "horse": {
+            "id": "rp:1247353",
+            "name": "She'stakingchances"
+          },
+          "finish": "中",
+          "abnormal": "中",
+          "abnormalReason": "casualty.reason=PulledUp",
+          "pop": 14,
+          "winOdds": "200/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Towards rear, 12th after 4th, no headway, weakened before 2 out, pulled up before last"
+        },
+        {
+          "num": 16,
+          "frame": null,
+          "horse": {
+            "id": "rp:1247776",
+            "name": "Tarasorder"
+          },
+          "finish": 10,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 11,
+          "winOdds": "150/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Rear of mid-division, 8th after 4th, no impression, weakened after 2 out, tailed off"
+        },
+        {
+          "num": 17,
+          "frame": null,
+          "horse": {
+            "id": "rp:1182752",
+            "name": "Among The Pines"
+          },
+          "finish": "中",
+          "abnormal": "中",
+          "abnormalReason": "casualty.reason=PulledUp",
+          "pop": 11,
+          "winOdds": "150/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "In touch, bad mistake 2nd and dropped to rear, 15th after 4th, no impression, weakened before 2 out, pulled up before last"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "raceKey": "955429",
+      "status": "result",
+      "heads": 6,
+      "resultHeads": 7,
+      "joined": 6,
+      "linked": 6,
+      "hasOdds": true,
+      "favouriteCloth": 1,
+      "stage": "WEIGHEDIN",
+      "winningTime": "4m 36.80s",
+      "nonRunners": [
+        {
+          "num": 2,
+          "name": "Colesberg"
+        }
+      ],
+      "completeness": {
+        "heads": 6,
+        "rows": 6,
+        "numeric": 6,
+        "abnormal": 0,
+        "maxRank": 6,
+        "missingRanks": [],
+        "popCovered": 6,
+        "popTotal": 6,
+        "popRatio": 1,
+        "finishRatio": 1
+      },
+      "startTime": "12:37",
+      "sourceUrl": "https://www.sportinglife.com/racing/results/2027-01-01/tramore/955429/x",
+      "runners": [
+        {
+          "num": 1,
+          "frame": null,
+          "horse": {
+            "id": "rp:1216668",
+            "name": "Lanzhou"
+          },
+          "finish": 2,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 1,
+          "winOdds": "11/10",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": true,
+          "comment": "Towards rear, rear of mid-division after 1st, 4th before 3 out, improved to 3rd after 2 out, took closer order under 2f out, headway in 2nd over 1f out, no impression on leader inside final furlong, one paced closing stages"
+        },
+        {
+          "num": 3,
+          "frame": null,
+          "horse": {
+            "id": "rp:1070728",
+            "name": "Stepdance"
+          },
+          "finish": 3,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 5,
+          "winOdds": "20/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Mid-division, 3rd before 3 out where improved to 2nd, took closer order under 2f out, dropped to 3rd over 1f out, one paced final furlong"
+        },
+        {
+          "num": 4,
+          "frame": null,
+          "horse": {
+            "id": "rp:1143426",
+            "name": "Faithful Follower"
+          },
+          "finish": 6,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 4,
+          "winOdds": "14/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Rear of mid-division, mistake 1st and dropped towards rear, not fluent 3rd, dropped to 6th and slightly detached before 3 out, detached and weakened 2 out, completely tailed off"
+        },
+        {
+          "num": 5,
+          "frame": null,
+          "horse": {
+            "id": "rp:1052467",
+            "name": "Rockbrook"
+          },
+          "finish": 1,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 3,
+          "winOdds": "10/3",
+          "time": "4m 36.80s",
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Made all, not fluent 3rd, asserted inside final furlong, kept on strongly closing stages, comfortably"
+        },
+        {
+          "num": 6,
+          "frame": null,
+          "horse": {
+            "id": "rp:1193843",
+            "name": "Boo Radley"
+          },
+          "finish": 5,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 6,
+          "winOdds": "40/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Tracked leader in 2nd, 3rd 3 out, dropped to 4th after 2 out, under pressure in 5th after last, weakened and detached under 3f out, tailed off"
+        },
+        {
+          "num": 7,
+          "frame": null,
+          "horse": {
+            "id": "rp:1109082",
+            "name": "Kimy"
+          },
+          "finish": 4,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 2,
+          "winOdds": "5/2",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Rear, improved to 5th before 3 out, progress in 4th after last, effort under 2f out, no impression 1 1/2f out, weakened over 1f out"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "raceKey": "955430",
+      "status": "result",
+      "heads": 8,
+      "resultHeads": 10,
+      "joined": 8,
+      "linked": 8,
+      "hasOdds": true,
+      "favouriteCloth": 6,
+      "stage": "WEIGHEDIN",
+      "winningTime": "6m 2.90s",
+      "nonRunners": [
+        {
+          "num": 9,
+          "name": "Bridgie Browne"
+        },
+        {
+          "num": 2,
+          "name": "Barna"
+        }
+      ],
+      "completeness": {
+        "heads": 8,
+        "rows": 8,
+        "numeric": 5,
+        "abnormal": 3,
+        "maxRank": 5,
+        "missingRanks": [],
+        "popCovered": 5,
+        "popTotal": 5,
+        "popRatio": 1,
+        "finishRatio": 0.625
+      },
+      "startTime": "13:10",
+      "sourceUrl": "https://www.sportinglife.com/racing/results/2027-01-01/tramore/955430/x",
+      "runners": [
+        {
+          "num": 1,
+          "frame": null,
+          "horse": {
+            "id": "rp:1219383",
+            "name": "High Kick Kev"
+          },
+          "finish": 5,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 3,
+          "winOdds": "6/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Rear of mid-division, not fluent 1st, progress in 4th after 4th, no impression on principals after 2 out, weakened last, completely tailed off"
+        },
+        {
+          "num": 3,
+          "frame": null,
+          "horse": {
+            "id": "rp:1218140",
+            "name": "Captains Speech"
+          },
+          "finish": 2,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 2,
+          "winOdds": "15/8",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Prominent, soon tracked leader, mistake 3rd, 2nd after 4th, closed last, challenged leader over 2f out, no impression on leader 1 1/2f out, no chance with winner 1f out, weakened, tailed off"
+        },
+        {
+          "num": 4,
+          "frame": null,
+          "horse": {
+            "id": "rp:1226837",
+            "name": "Flashy Fred"
+          },
+          "finish": 4,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 4,
+          "winOdds": "12/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Prominent, dropped to 5th after 4th, moderate 5th before 3 out, no impression before last, weakened after last, completely tailed off"
+        },
+        {
+          "num": 5,
+          "frame": null,
+          "horse": {
+            "id": "rp:1200287",
+            "name": "Josh's Jury"
+          },
+          "finish": "中",
+          "abnormal": "中",
+          "abnormalReason": "casualty.reason=PulledUp",
+          "pop": 6,
+          "winOdds": "100/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Rear, took closer order after 2nd, 7th 4 out, no impression in moderate 6th before 3 out, weakened before 2 out, pulled up before last"
+        },
+        {
+          "num": 6,
+          "frame": null,
+          "horse": {
+            "id": "rp:1210412",
+            "name": "Manuscrit"
+          },
+          "finish": 1,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 1,
+          "winOdds": "8/11",
+          "time": "6m 2.90s",
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": true,
+          "comment": "Made all, pressed over 2f out, travelled well and asserted 1 1/2f out, clear 1f out, kept on well, very easily"
+        },
+        {
+          "num": 7,
+          "frame": null,
+          "horse": {
+            "id": "rp:1205059",
+            "name": "River Kingdom"
+          },
+          "finish": "中",
+          "abnormal": "中",
+          "abnormalReason": "casualty.reason=PulledUp",
+          "pop": 8,
+          "winOdds": "250/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Soon rear of mid-division, 6th after 4th, weakened and pulled up in moderate 7th before 3 out"
+        },
+        {
+          "num": 8,
+          "frame": null,
+          "horse": {
+            "id": "rp:1250060",
+            "name": "Soldiering Home"
+          },
+          "finish": "中",
+          "abnormal": "中",
+          "abnormalReason": "casualty.reason=PulledUp",
+          "pop": 7,
+          "winOdds": "125/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Rear, took closer order after 2nd, 8th 4 out, soon weakened, detached and pulled up before 3 out"
+        },
+        {
+          "num": 10,
+          "frame": null,
+          "horse": {
+            "id": "rp:1241617",
+            "name": "Marie D'angos"
+          },
+          "finish": 3,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 5,
+          "winOdds": "33/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Tracked leader, 3rd after 4th, no impression on leaders under 4f out, weakened under 3f out, tailed off"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "raceKey": "955431",
+      "status": "result",
+      "heads": 15,
+      "resultHeads": 19,
+      "joined": 15,
+      "linked": 15,
+      "hasOdds": true,
+      "favouriteCloth": 11,
+      "stage": "WEIGHEDIN",
+      "winningTime": "6m 17.20s",
+      "nonRunners": [
+        {
+          "num": 1,
+          "name": "Jonzac"
+        },
+        {
+          "num": 18,
+          "name": "Scathach"
+        },
+        {
+          "num": 8,
+          "name": "Miss Lia"
+        },
+        {
+          "num": 9,
+          "name": "Ray Gun"
+        }
+      ],
+      "completeness": {
+        "heads": 15,
+        "rows": 15,
+        "numeric": 15,
+        "abnormal": 0,
+        "maxRank": 15,
+        "missingRanks": [],
+        "popCovered": 15,
+        "popTotal": 15,
+        "popRatio": 1,
+        "finishRatio": 1
+      },
+      "startTime": "13:45",
+      "sourceUrl": "https://www.sportinglife.com/racing/results/2027-01-01/tramore/955431/x",
+      "runners": [
+        {
+          "num": 2,
+          "frame": null,
+          "horse": {
+            "id": "rp:1215692",
+            "name": "Lord De Choisel"
+          },
+          "finish": 8,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 2,
+          "winOdds": "4/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Landed a gamble to open his account at Limerick in November. Travelled well when narrowly denied a follow-up success at Clonmel subsequently. Further 3 lb nudge makes life tougher, even with capable 5-lb claimer added. "
+        },
+        {
+          "num": 3,
+          "frame": null,
+          "horse": {
+            "id": "rp:1218134",
+            "name": "Deep Warrior"
+          },
+          "finish": 10,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 7,
+          "winOdds": "11/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Low-mileage 5-y-o from good yard. Well backed/much improved when 3½ lengths fourth of 24 at Cork last time, edged out of the places only near finish. That form has some substance, though will need progress again for further step up in trip. "
+        },
+        {
+          "num": 4,
+          "frame": null,
+          "horse": {
+            "id": "rp:1214742",
+            "name": "The Ducks Walk"
+          },
+          "finish": 6,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 7,
+          "winOdds": "11/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Remained in good form since opening his account under Rules at Gowran (2½m) in October. Finished 8¼-length third off this mark over C&D prior to suffering an early exit through no fault of his own at Punchestown last time. "
+        },
+        {
+          "num": 5,
+          "frame": null,
+          "horse": {
+            "id": "rp:1205889",
+            "name": "Cloonbonniffe"
+          },
+          "finish": 12,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 5,
+          "winOdds": "8/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Lightly-raced 6-y-o who showed ability in maidens. Wasn't ideally placed when well-held sixth (behind The Ducks Walk) on handicap bow over C&D latest. That race has worked out well and he isn't one to dismiss at bigger prices. "
+        },
+        {
+          "num": 6,
+          "frame": null,
+          "horse": {
+            "id": "rp:1116376",
+            "name": "Johnny Cakes"
+          },
+          "finish": 3,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 4,
+          "winOdds": "7/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Runner-up in a solid C&D event (beat handful of today's rivals) prior to going one better in another big-field handicap at Fairyhouse last time. Looked set to win by more than ¾-length margin for much of the straight and isn't handicapped out of this following a 6 lb rise. "
+        },
+        {
+          "num": 7,
+          "frame": null,
+          "horse": {
+            "id": "rp:1236128",
+            "name": "Man Down"
+          },
+          "finish": 15,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 13,
+          "winOdds": "40/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Lightly-raced pointer. More promising effort when exiting in unusual fashion on handicap debut at Cork. Not built on that either outing since, including over C&D. Bit to find, even with good-value claimer taking over. "
+        },
+        {
+          "num": 10,
+          "frame": null,
+          "horse": {
+            "id": "rp:1214750",
+            "name": "Rebel Queen"
+          },
+          "finish": 13,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 14,
+          "winOdds": "66/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Showed a bit in juvenile hurdles prior to offering little in a quartet of handicap starts for Colin Motherway this season. Yard isn't renowned for success with stable-switchers but at least worth a cursory glance in betting with Michael Kenneally booked. "
+        },
+        {
+          "num": 11,
+          "frame": null,
+          "horse": {
+            "id": "rp:1185324",
+            "name": "The Cobblers Wife"
+          },
+          "finish": 1,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 1,
+          "winOdds": "7/2",
+          "time": "6m 17.20s",
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": true,
+          "comment": "Landed a gamble in a sound handicap here on stable debut this summer. Continued fine run of in-frame finishes when beaten 8 lengths off this mark at Cork last time. Return to Tramore could be the catalyst for bigger effort. "
+        },
+        {
+          "num": 12,
+          "frame": null,
+          "horse": {
+            "id": "rp:1169911",
+            "name": "Menas Miracle"
+          },
+          "finish": 11,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 3,
+          "winOdds": "5/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Highlight of good course record when successful in handicap chase here in May. Down the field reverted to hurdling on final start for Brendan Oliver Walsh in August. Returns in first-time hood for capable new connections and lower hurdle mark remains a tempting one. "
+        },
+        {
+          "num": 13,
+          "frame": null,
+          "horse": {
+            "id": "rp:1153142",
+            "name": "Mullanour"
+          },
+          "finish": 2,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 9,
+          "winOdds": "14/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Maiden who's finished runner-up 3 times over hurdles, including over C&D. Creditable return when 17 lengths third at Limerick last time. Could be worth chancing off career-low mark with conditions to suit. "
+        },
+        {
+          "num": 14,
+          "frame": null,
+          "horse": {
+            "id": "rp:976749",
+            "name": "Esticky End"
+          },
+          "finish": 9,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 15,
+          "winOdds": "100/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Unreliable sort who completed a double at Wexford this summer. Only 2 lb higher after latest non-completion at Punchestown, though whether he's in the mood to capitalise on handicapper's reprieve is another matter. "
+        },
+        {
+          "num": 15,
+          "frame": null,
+          "horse": {
+            "id": "rp:1172105",
+            "name": "Western Opera"
+          },
+          "finish": 5,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 10,
+          "winOdds": "16/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Maiden who has hit the frame a couple of times this season. Didn't fully settle when well-beaten favourite at Limerick latest. Could be worth another chance under these conditions for first time in handicap (related to winners on soft/heavy). "
+        },
+        {
+          "num": 16,
+          "frame": null,
+          "horse": {
+            "id": "rp:1036551",
+            "name": "Toor Moon"
+          },
+          "finish": 4,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 10,
+          "winOdds": "16/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Long-standing maiden who has run well here. Not at his best when well-held eighth behind Jonzac at Punchestown latest. Remains on career-low mark and looks most likely pace angle in here. "
+        },
+        {
+          "num": 17,
+          "frame": null,
+          "horse": {
+            "id": "rp:1057355",
+            "name": "Roccabaker"
+          },
+          "finish": 7,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 6,
+          "winOdds": "9/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Landed last year's renewal of this race off just 1 lb lower mark. Best effort of this season when 11½-length fourth in handicap chase here last time. Back hurdling and one to be interested in if lining up. RESERVE."
+        },
+        {
+          "num": 19,
+          "frame": null,
+          "horse": {
+            "id": "rp:1076911",
+            "name": "Mister Vic"
+          },
+          "finish": 14,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 12,
+          "winOdds": "28/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Form of 3¼ lengths third on stable debut hasn't worked out as well as expected, and he disappointed over trip that ought to have suited at Down Royal (3m) last time. RESERVE. "
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "raceKey": "955432",
+      "status": "result",
+      "heads": 8,
+      "resultHeads": 8,
+      "joined": 8,
+      "linked": 8,
+      "hasOdds": true,
+      "favouriteCloth": 2,
+      "stage": "RESULT",
+      "winningTime": null,
+      "nonRunners": [],
+      "completeness": {
+        "heads": 8,
+        "rows": 8,
+        "numeric": 4,
+        "abnormal": 4,
+        "maxRank": 4,
+        "missingRanks": [],
+        "popCovered": 4,
+        "popTotal": 4,
+        "popRatio": 1,
+        "finishRatio": 0.5
+      },
+      "startTime": "14:20",
+      "sourceUrl": "https://www.sportinglife.com/racing/results/2027-01-01/tramore/955432/x",
+      "runners": [
+        {
+          "num": 1,
+          "frame": null,
+          "horse": {
+            "id": "rp:1084117",
+            "name": "Impaire Et Passe"
+          },
+          "finish": "未",
+          "abnormal": "未",
+          "abnormalReason": "ride_description: Won a pair of Grade 1s at around 2½m as a novice chaser. Also landed a Grade 2 at Gowran last season but he took a heavy fall at Aintree on final start and didn",
+          "pop": 4,
+          "winOdds": "12/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Won a pair of Grade 1s at around 2½m as a novice chaser. Also landed a Grade 2 at Gowran last season but he took a heavy fall at Aintree on final start and didn't run much of a race in the John Durkan on reappearance. "
+        },
+        {
+          "num": 2,
+          "frame": null,
+          "horse": {
+            "id": "rp:1163426",
+            "name": "The Big Westerner"
+          },
+          "finish": 1,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 1,
+          "winOdds": "4/5",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": true,
+          "comment": "Runner-up in Albert Bartlett at 2025 Cheltenham Festival and even better form in a light chase career since, winning a Grade 2 novice at Limerick last Christmas and 23f Wexford listed on return in November. Leading claims with further progress likely. "
+        },
+        {
+          "num": 3,
+          "frame": null,
+          "horse": {
+            "id": "rp:1081999",
+            "name": "Better Days Ahead"
+          },
+          "finish": 4,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 8,
+          "winOdds": "50/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Smart hurdler/chaser at his best but has something to prove after disappointing runs over hurdles and fences at Navan this winter. "
+        },
+        {
+          "num": 4,
+          "frame": null,
+          "horse": {
+            "id": "rp:1022165",
+            "name": "Champ Kiely"
+          },
+          "finish": 3,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 2,
+          "winOdds": "3/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Very smart chaser who resumed winning ways in 2¾m listed event at Thurles (good to soft) 36 days ago. The mount of Paul Townend from the Willie Mullins contingent."
+        },
+        {
+          "num": 5,
+          "frame": null,
+          "horse": {
+            "id": "rp:1059026",
+            "name": "Ile Atlantique"
+          },
+          "finish": "未",
+          "abnormal": "未",
+          "abnormalReason": "ride_description: Bounced back to his best when runner-up in the Topham over the National fences at Aintree (21f) on his final start last season but he was well behind reopposing",
+          "pop": 5,
+          "winOdds": "14/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Bounced back to his best when runner-up in the Topham over the National fences at Aintree (21f) on his final start last season but he was well behind reopposing stablemate Champ Kiely on his Thurles reappearance. "
+        },
+        {
+          "num": 6,
+          "frame": null,
+          "horse": {
+            "id": "rp:1058396",
+            "name": "Lecky Watson"
+          },
+          "finish": "未",
+          "abnormal": "未",
+          "abnormalReason": "ride_description: Landed the Broadway at the 2025 Cheltenham Festival but has struggled for form since. Showed a bit more spark when fourth on Thurles reappearance but Champ Kiel",
+          "pop": 6,
+          "winOdds": "20/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Landed the Broadway at the 2025 Cheltenham Festival but has struggled for form since. Showed a bit more spark when fourth on Thurles reappearance but Champ Kiely was 11¼ lengths ahead of him. First-time cheekpieces are added to the tongue tie he wore at Thurles. "
+        },
+        {
+          "num": 7,
+          "frame": null,
+          "horse": {
+            "id": "rp:1143862",
+            "name": "Soldier In Milan"
+          },
+          "finish": 2,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 3,
+          "winOdds": "5/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Justified heavy support up significantly in trip with a tongue tie added when blowing apart the Irish Grand National at Fairyhouse (29f, soft) in April. That most impressive performance suggests he can make his mark at graded level but there's a chance this might be needed with bigger targets ahead."
+        },
+        {
+          "num": 8,
+          "frame": null,
+          "horse": {
+            "id": "rp:1082003",
+            "name": "Stellar Story"
+          },
+          "finish": "未",
+          "abnormal": "未",
+          "abnormalReason": "ride_description: Won Albert Bartlett at 2024 Cheltenham Festival. Also a smart Grade 2 winner over fences but his losing run goes back to the end of 2025 and he was only a respe",
+          "pop": 7,
+          "winOdds": "40/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Won Albert Bartlett at 2024 Cheltenham Festival. Also a smart Grade 2 winner over fences but his losing run goes back to the end of 2025 and he was only a respectable sixth of 11 in the Becher on his Aintree reappearance. "
+        }
+      ]
+    }
+  ]
+}

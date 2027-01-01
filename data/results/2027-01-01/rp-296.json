@@ -1,0 +1,418 @@
+{
+  "schema": "rp.race.result/v1",
+  "date": "2027-01-01",
+  "track": "rp-296",
+  "trackId": "296",
+  "venue": "Southwell",
+  "country": "ENG",
+  "source": "sportinglife",
+  "updatedAt": "2027-01-01T14:27:33.719Z",
+  "races": [
+    {
+      "no": 1,
+      "raceKey": "955886",
+      "status": "result",
+      "heads": 8,
+      "resultHeads": 9,
+      "joined": 8,
+      "linked": 8,
+      "hasOdds": true,
+      "favouriteCloth": 6,
+      "stage": "WEIGHEDIN",
+      "winningTime": "2m 23.99s",
+      "nonRunners": [
+        {
+          "num": 5,
+          "name": "The Kemble Brewery"
+        }
+      ],
+      "completeness": {
+        "heads": 8,
+        "rows": 8,
+        "numeric": 8,
+        "abnormal": 0,
+        "maxRank": 8,
+        "missingRanks": [],
+        "popCovered": 8,
+        "popTotal": 8,
+        "popRatio": 1,
+        "finishRatio": 1
+      },
+      "startTime": "13:15",
+      "sourceUrl": "https://www.sportinglife.com/racing/results/2027-01-01/southwell/955886/x",
+      "runners": [
+        {
+          "num": 1,
+          "frame": null,
+          "horse": {
+            "id": "rp:1201871",
+            "name": "Fridaysman"
+          },
+          "finish": 6,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 7,
+          "winOdds": "80/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Midfield, ridden over 3f out, weakened over 2f out"
+        },
+        {
+          "num": 2,
+          "frame": null,
+          "horse": {
+            "id": "rp:1178668",
+            "name": "Last Man Standing"
+          },
+          "finish": 8,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 7,
+          "winOdds": "80/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Midfield, ridden over 3f out, kept on same pace over 2f out"
+        },
+        {
+          "num": 3,
+          "frame": null,
+          "horse": {
+            "id": "rp:1204317",
+            "name": "Makingplansfor"
+          },
+          "finish": 7,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 4,
+          "winOdds": "28/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Raced in rear, shaken up over 3f out, soon no impression"
+        },
+        {
+          "num": 4,
+          "frame": null,
+          "horse": {
+            "id": "rp:1240833",
+            "name": "Shah"
+          },
+          "finish": 4,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 6,
+          "winOdds": "66/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Towards rear, shaken up over 3f out, kept on inside final furlong, never in contention"
+        },
+        {
+          "num": 6,
+          "frame": null,
+          "horse": {
+            "id": "rp:1194889",
+            "name": "Lord D'or"
+          },
+          "finish": 2,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 1,
+          "winOdds": "1/4",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": true,
+          "comment": "Led, ridden over 2f out, went clear and pressed over 1f out, headed inside final furlong, no extra towards finish"
+        },
+        {
+          "num": 7,
+          "frame": null,
+          "horse": {
+            "id": "rp:1241647",
+            "name": "Medaali"
+          },
+          "finish": 1,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 2,
+          "winOdds": "9/4",
+          "time": "2m 23.99s",
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Tracked leader, shaken up over 3f out, went clear and pressed leader over 1f out, led inside final furlong, readily"
+        },
+        {
+          "num": 8,
+          "frame": null,
+          "horse": {
+            "id": "rp:1248687",
+            "name": "Zaffiro"
+          },
+          "finish": 3,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 3,
+          "winOdds": "22/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Close up with leaders, ridden over 3f out, plugged on for third inside final furlong, never on terms to challenge"
+        },
+        {
+          "num": 9,
+          "frame": null,
+          "horse": {
+            "id": "rp:1246142",
+            "name": "A'ellie"
+          },
+          "finish": 5,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 4,
+          "winOdds": "28/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Close up with leaders, shaken up over 3f out, no extra over 1f out"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "raceKey": "955887",
+      "status": "result",
+      "heads": 8,
+      "resultHeads": 9,
+      "joined": 8,
+      "linked": 8,
+      "hasOdds": true,
+      "favouriteCloth": 1,
+      "stage": "WEIGHEDIN",
+      "winningTime": "2m 25.82s",
+      "nonRunners": [
+        {
+          "num": 5,
+          "name": "Bintnaseefa"
+        }
+      ],
+      "completeness": {
+        "heads": 8,
+        "rows": 8,
+        "numeric": 5,
+        "abnormal": 3,
+        "maxRank": 5,
+        "missingRanks": [],
+        "popCovered": 5,
+        "popTotal": 5,
+        "popRatio": 1,
+        "finishRatio": 0.625
+      },
+      "startTime": "13:50",
+      "sourceUrl": "https://www.sportinglife.com/racing/results/2027-01-01/southwell/955887/x",
+      "runners": [
+        {
+          "num": 1,
+          "frame": null,
+          "horse": {
+            "id": "rp:1196833",
+            "name": "Aequitas"
+          },
+          "finish": "落",
+          "abnormal": "落",
+          "abnormalReason": "casualty.reason=BroughtDown",
+          "pop": 1,
+          "winOdds": "3/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": true,
+          "comment": "Won a pair of 4-runner novices on first 2 starts last year. Good third at Goodwood in October but a below-par sixth of 10 in handicap at Catterick (1½m, heavy) since. Needs to get back on track on tapeta debut after a break. "
+        },
+        {
+          "num": 2,
+          "frame": null,
+          "horse": {
+            "id": "rp:1175938",
+            "name": "Sibling Rivelry"
+          },
+          "finish": 5,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 3,
+          "winOdds": "11/2",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Course winner who also scored at Lingfield in September. Not seen to ideal effect when fourth of 5 in handicap at Wolverhampton (9.5f) 10 days ago. This consistent sort can bounce back with cheekpieces added. "
+        },
+        {
+          "num": 3,
+          "frame": null,
+          "horse": {
+            "id": "rp:1088555",
+            "name": "Caramay"
+          },
+          "finish": 1,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 4,
+          "winOdds": "6/1",
+          "time": "2m 25.82s",
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "C&D winner who added to her tally at Kempton (11f) in February. Hard to fault her consistency since but she's been off since a solid fourth at Kempton (1½m) in June. "
+        },
+        {
+          "num": 4,
+          "frame": null,
+          "horse": {
+            "id": "rp:1172528",
+            "name": "Maneater"
+          },
+          "finish": 2,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 7,
+          "winOdds": "9/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Good second in novice at Newcastle on her belated return in November and possibly found the run coming too soon when fourth of 9 in novice here (1½m) after. Much respected after a break now going into handicaps. "
+        },
+        {
+          "num": 6,
+          "frame": null,
+          "horse": {
+            "id": "rp:1198737",
+            "name": "Melody De Vega"
+          },
+          "finish": 4,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 5,
+          "winOdds": "13/2",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Got off the mark at Leicester (1¼m) in July. Tailed off on second start for Tom Ward here in October but back on track having rejoined former yard with second of 5 in handicap at Wolverhampton (9.5f) 10 days ago. In the mix. "
+        },
+        {
+          "num": 7,
+          "frame": null,
+          "horse": {
+            "id": "rp:1209631",
+            "name": "Helga"
+          },
+          "finish": "落",
+          "abnormal": "落",
+          "abnormalReason": "casualty.reason=Fell",
+          "pop": 6,
+          "winOdds": "7/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Maiden winner at Kempton (11f) for Andrew Balding in January. Has posted solid efforts for new yard on her last 2 runs, fifth of 8 over C&D 2 weeks ago. Not out of things with cheekpieces added for the first time."
+        },
+        {
+          "num": 8,
+          "frame": null,
+          "horse": {
+            "id": "rp:1209112",
+            "name": "Allaire"
+          },
+          "finish": "未",
+          "abnormal": "未",
+          "abnormalReason": "ride_description: In good form without winning until only sixth of 9 in novice here (1½m) 45 days ago. The sort to bounce back now going into handicaps.",
+          "pop": 8,
+          "winOdds": "12/1",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "In good form without winning until only sixth of 9 in novice here (1½m) 45 days ago. The sort to bounce back now going into handicaps. "
+        },
+        {
+          "num": 9,
+          "frame": null,
+          "horse": {
+            "id": "rp:1208136",
+            "name": "Darn Hot Dame"
+          },
+          "finish": 3,
+          "abnormal": null,
+          "abnormalReason": null,
+          "pop": 2,
+          "winOdds": "10/3",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "bodyWeight": null,
+          "bodyDelta": null,
+          "favourite": false,
+          "comment": "Off 5 months but doubled her career tally in 13-runner handicap at Kempton (11f) last month. Up 5 lb but well on top at the finish there so very much one to consider."
+        }
+      ]
+    }
+  ]
+}
