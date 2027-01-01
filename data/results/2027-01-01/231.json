@@ -1,0 +1,232 @@
+{
+  "schema": "jbis.race.result/v1",
+  "date": "2027-01-01",
+  "track": "231",
+  "venue": "高知",
+  "scope": "local",
+  "source": "netkeiba",
+  "updatedAt": "2027-01-01T04:33:59.914Z",
+  "races": [
+    {
+      "no": 1,
+      "raceKey": "20270101/231/01",
+      "nkRaceId": "202754010101",
+      "idVia": "card",
+      "status": "result",
+      "heads": 10,
+      "resultHeads": 10,
+      "joined": 10,
+      "linked": 10,
+      "byNumHit": 10,
+      "byNameHit": 0,
+      "shutubaNames": 19,
+      "startTime": "12:45",
+      "sourceUrl": "https://nar.netkeiba.com/race/result.html?race_id=202754010101",
+      "template": "All_Result_Table",
+      "completeness": {
+        "heads": 10,
+        "rows": 10,
+        "numeric": 9,
+        "abnormal": 1,
+        "maxRank": 9,
+        "missingRanks": [],
+        "popCovered": 9,
+        "popTotal": 9,
+        "popRatio": 1,
+        "finishRatio": 0.9
+      },
+      "runners": [
+        {
+          "num": 1,
+          "frame": 1,
+          "horse": {
+            "id": "0001357670",
+            "name": "ソロモン",
+            "nkId": "2022104821"
+          },
+          "finish": 1,
+          "abnormal": null,
+          "time": "1:26.3",
+          "margin": null,
+          "passing": null,
+          "last3f": 39.6,
+          "pop": 2,
+          "winOdds": 2.5,
+          "bodyWeight": 576,
+          "bodyDelta": 20
+        },
+        {
+          "num": 2,
+          "frame": 2,
+          "horse": {
+            "id": "0001374603",
+            "name": "ソシテアイサレテ",
+            "nkId": "2023105479"
+          },
+          "finish": 7,
+          "abnormal": null,
+          "time": "1:28.4",
+          "margin": "1.1/2",
+          "passing": null,
+          "last3f": 43.4,
+          "pop": 7,
+          "winOdds": 128.4,
+          "bodyWeight": 467,
+          "bodyDelta": 0
+        },
+        {
+          "num": 3,
+          "frame": 3,
+          "horse": {
+            "id": "0001339410",
+            "name": "ホークマン",
+            "nkId": "2021100008"
+          },
+          "finish": "取",
+          "abnormal": "取",
+          "time": null,
+          "margin": null,
+          "passing": null,
+          "last3f": null,
+          "pop": null,
+          "winOdds": null,
+          "bodyWeight": null,
+          "bodyDelta": null
+        },
+        {
+          "num": 4,
+          "frame": 4,
+          "horse": {
+            "id": "0001320973",
+            "name": "シュバルツガイスト",
+            "nkId": "2020103575"
+          },
+          "finish": 5,
+          "abnormal": null,
+          "time": "1:28.0",
+          "margin": "1",
+          "passing": null,
+          "last3f": 43.1,
+          "pop": 1,
+          "winOdds": 1.4,
+          "bodyWeight": 507,
+          "bodyDelta": 1
+        },
+        {
+          "num": 5,
+          "frame": 5,
+          "horse": {
+            "id": "0001377970",
+            "name": "ヴォーゲ",
+            "nkId": "2023106342"
+          },
+          "finish": 3,
+          "abnormal": null,
+          "time": "1:27.3",
+          "margin": "2.1/2",
+          "passing": null,
+          "last3f": 41.3,
+          "pop": 4,
+          "winOdds": 41,
+          "bodyWeight": 429,
+          "bodyDelta": 1
+        },
+        {
+          "num": 6,
+          "frame": 6,
+          "horse": {
+            "id": "0001373415",
+            "name": "ソルトダイヤモンド",
+            "nkId": "2023101379"
+          },
+          "finish": 8,
+          "abnormal": null,
+          "time": "1:28.8",
+          "margin": "2",
+          "passing": null,
+          "last3f": 43,
+          "pop": 5,
+          "winOdds": 47.5,
+          "bodyWeight": 464,
+          "bodyDelta": -3
+        },
+        {
+          "num": 7,
+          "frame": 7,
+          "horse": {
+            "id": "0001377883",
+            "name": "ディメンシア",
+            "nkId": "2023102042"
+          },
+          "finish": 4,
+          "abnormal": null,
+          "time": "1:27.8",
+          "margin": "2.1/2",
+          "passing": null,
+          "last3f": 42.9,
+          "pop": 3,
+          "winOdds": 11.6,
+          "bodyWeight": 520,
+          "bodyDelta": 1
+        },
+        {
+          "num": 8,
+          "frame": 7,
+          "horse": {
+            "id": "0001338135",
+            "name": "オリエンタルナイト",
+            "nkId": "2021104751"
+          },
+          "finish": 9,
+          "abnormal": null,
+          "time": "1:30.6",
+          "margin": "9",
+          "passing": null,
+          "last3f": 43.4,
+          "pop": 9,
+          "winOdds": 146.8,
+          "bodyWeight": 491,
+          "bodyDelta": -6
+        },
+        {
+          "num": 9,
+          "frame": 8,
+          "horse": {
+            "id": "0001374684",
+            "name": "キンデアポチャン",
+            "nkId": "2023106679"
+          },
+          "finish": 6,
+          "abnormal": null,
+          "time": "1:28.1",
+          "margin": "1/2",
+          "passing": null,
+          "last3f": 41.3,
+          "pop": 8,
+          "winOdds": 144.4,
+          "bodyWeight": 418,
+          "bodyDelta": -9
+        },
+        {
+          "num": 10,
+          "frame": 8,
+          "horse": {
+            "id": "0001367944",
+            "name": "エビスディアーナ",
+            "nkId": "2023101659"
+          },
+          "finish": 2,
+          "abnormal": null,
+          "time": "1:26.8",
+          "margin": "2.1/2",
+          "passing": null,
+          "last3f": 41.2,
+          "pop": 6,
+          "winOdds": 51,
+          "bodyWeight": 456,
+          "bodyDelta": -8
+        }
+      ]
+    }
+  ]
+}
