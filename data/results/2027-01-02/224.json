@@ -1,0 +1,232 @@
+{
+  "schema": "jbis.race.result/v1",
+  "date": "2027-01-02",
+  "track": "224",
+  "venue": "名古屋",
+  "scope": "local",
+  "source": "netkeiba",
+  "updatedAt": "2027-01-02T03:59:38.736Z",
+  "races": [
+    {
+      "no": 1,
+      "raceKey": "20270102/224/01",
+      "nkRaceId": "202748010201",
+      "idVia": "card",
+      "status": "result",
+      "heads": 10,
+      "resultHeads": 10,
+      "joined": 10,
+      "linked": 10,
+      "byNumHit": 10,
+      "byNameHit": 0,
+      "shutubaNames": 20,
+      "startTime": "12:25",
+      "sourceUrl": "https://nar.netkeiba.com/race/result.html?race_id=202748010201",
+      "template": "All_Result_Table",
+      "completeness": {
+        "heads": 10,
+        "rows": 10,
+        "numeric": 10,
+        "abnormal": 0,
+        "maxRank": 10,
+        "missingRanks": [],
+        "popCovered": 10,
+        "popTotal": 10,
+        "popRatio": 1,
+        "finishRatio": 1
+      },
+      "runners": [
+        {
+          "num": 1,
+          "frame": 1,
+          "horse": {
+            "id": "0001370535",
+            "name": "セレナブリーズ",
+            "nkId": "2023103660"
+          },
+          "finish": 1,
+          "abnormal": null,
+          "time": "1:56.4",
+          "margin": null,
+          "passing": null,
+          "last3f": 41.7,
+          "pop": 4,
+          "winOdds": 11.5,
+          "bodyWeight": 454,
+          "bodyDelta": -3
+        },
+        {
+          "num": 2,
+          "frame": 2,
+          "horse": {
+            "id": "0001357393",
+            "name": "コモモチャン",
+            "nkId": "2022100006"
+          },
+          "finish": 9,
+          "abnormal": null,
+          "time": "1:58.5",
+          "margin": "3",
+          "passing": null,
+          "last3f": 43.5,
+          "pop": 9,
+          "winOdds": 234.6,
+          "bodyWeight": 459,
+          "bodyDelta": 5
+        },
+        {
+          "num": 3,
+          "frame": 3,
+          "horse": {
+            "id": "0001354332",
+            "name": "ガムピーリング",
+            "nkId": "2022106204"
+          },
+          "finish": 10,
+          "abnormal": null,
+          "time": "1:59.4",
+          "margin": "4",
+          "passing": null,
+          "last3f": 43.5,
+          "pop": 10,
+          "winOdds": 288.1,
+          "bodyWeight": 512,
+          "bodyDelta": 8
+        },
+        {
+          "num": 4,
+          "frame": 4,
+          "horse": {
+            "id": "0001355453",
+            "name": "エンデューロ",
+            "nkId": "2022104962"
+          },
+          "finish": 3,
+          "abnormal": null,
+          "time": "1:56.6",
+          "margin": "1",
+          "passing": null,
+          "last3f": 41.7,
+          "pop": 7,
+          "winOdds": 23.4,
+          "bodyWeight": 573,
+          "bodyDelta": 8
+        },
+        {
+          "num": 5,
+          "frame": 5,
+          "horse": {
+            "id": "0001367736",
+            "name": "エイシンビクーニャ",
+            "nkId": "2023100175"
+          },
+          "finish": 2,
+          "abnormal": null,
+          "time": "1:56.4",
+          "margin": "ハナ",
+          "passing": null,
+          "last3f": 41.8,
+          "pop": 1,
+          "winOdds": 1.6,
+          "bodyWeight": 470,
+          "bodyDelta": 0
+        },
+        {
+          "num": 6,
+          "frame": 6,
+          "horse": {
+            "id": "0001369571",
+            "name": "ハタノグランクリュ",
+            "nkId": "2023100828"
+          },
+          "finish": 8,
+          "abnormal": null,
+          "time": "1:57.8",
+          "margin": "2.1/2",
+          "passing": null,
+          "last3f": 43.4,
+          "pop": 2,
+          "winOdds": 4.2,
+          "bodyWeight": 454,
+          "bodyDelta": -6
+        },
+        {
+          "num": 7,
+          "frame": 7,
+          "horse": {
+            "id": "0001377835",
+            "name": "メイショウツキヨ",
+            "nkId": "2023102067"
+          },
+          "finish": 6,
+          "abnormal": null,
+          "time": "1:57.2",
+          "margin": "3/4",
+          "passing": null,
+          "last3f": 42.6,
+          "pop": 6,
+          "winOdds": 16.3,
+          "bodyWeight": 429,
+          "bodyDelta": -12
+        },
+        {
+          "num": 8,
+          "frame": 7,
+          "horse": {
+            "id": "0001375547",
+            "name": "マサノリリー",
+            "nkId": "2023104637"
+          },
+          "finish": 5,
+          "abnormal": null,
+          "time": "1:57.1",
+          "margin": "1",
+          "passing": null,
+          "last3f": 41.3,
+          "pop": 3,
+          "winOdds": 8.8,
+          "bodyWeight": 449,
+          "bodyDelta": -2
+        },
+        {
+          "num": 9,
+          "frame": 8,
+          "horse": {
+            "id": "0001367048",
+            "name": "ルミナスレイナ",
+            "nkId": "2023100727"
+          },
+          "finish": 7,
+          "abnormal": null,
+          "time": "1:57.3",
+          "margin": "1/2",
+          "passing": null,
+          "last3f": 41.4,
+          "pop": 5,
+          "winOdds": 13.6,
+          "bodyWeight": 461,
+          "bodyDelta": -4
+        },
+        {
+          "num": 10,
+          "frame": 8,
+          "horse": {
+            "id": "0001337063",
+            "name": "サントロペ",
+            "nkId": "2021101620"
+          },
+          "finish": 4,
+          "abnormal": null,
+          "time": "1:56.9",
+          "margin": "1.1/2",
+          "passing": null,
+          "last3f": 42.4,
+          "pop": 8,
+          "winOdds": 38.5,
+          "bodyWeight": 492,
+          "bodyDelta": -8
+        }
+      ]
+    }
+  ]
+}
